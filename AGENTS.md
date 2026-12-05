@@ -188,6 +188,63 @@ Feature-specific components stay inside the feature's `presentation/components/`
 
 ---
 
+## Tests
+
+### Rules
+
+- **Never test through `App()`** — it requires GetIt initialized and DevicePreview, making tests fragile and slow.
+- **Test the specific widget** with its dependencies injected directly as fakes.
+- **Never use real Dio or real repositories** in widget tests — always use fake implementations.
+- **GetIt must not be called in tests** — bypass it entirely by injecting dependencies via `ChangeNotifierProvider.value`.
+
+### Pattern for widget tests
+
+1. Create a `_Fake<Name>Repository` in the test file implementing the domain repository interface.
+2. Build the ViewModel directly with real use cases + fake repository.
+3. Wrap the widget under test with `ChangeNotifierProvider.value` + `MaterialApp`.
+
+```dart
+class _FakeAuthRepository implements AuthRepository {
+  @override
+  Future<UserEntity> login({required String email, required String password}) async {
+    return const UserEntity(id: '1', email: 'test@test.com', name: 'Test');
+  }
+  // ...
+}
+
+AuthViewModel _buildViewModel() {
+  final repo = _FakeAuthRepository();
+  return AuthViewModel(
+    loginUseCase: LoginUseCase(repo),
+    registerUseCase: RegisterUseCase(repo),
+  );
+}
+
+Widget _buildTestApp(Widget child, AuthViewModel vm) {
+  return ChangeNotifierProvider.value(
+    value: vm,
+    child: MaterialApp(home: child),
+  );
+}
+
+testWidgets('LoginPage renders fields', (tester) async {
+  await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
+  expect(find.text('Correo'), findsOneWidget);
+});
+```
+
+### What to test per layer
+
+| Layer | What to test |
+|---|---|
+| `domain/usecases` | Unit test: correct output given fake repository responses |
+| `data/dtos` | Unit test: `fromJson` / `toJson` / `toEntity()` |
+| `data/repositories` | Unit test: delegates to datasource and maps DTO to entity |
+| `presentation/viewmodels` | Unit test: status transitions (idle → loading → authenticated/error) |
+| `presentation/pages` | Widget test: renders correctly, shows validation errors |
+
+---
+
 ## Adding a new feature checklist
 
 1. Create `lib/features/<feature>/` with `data/`, `domain/`, `presentation/`, `di/`

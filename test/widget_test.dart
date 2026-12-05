@@ -1,30 +1,71 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-import 'package:pey_app/app.dart';
+import 'package:pey_app/features/auth/domain/entities/user_entity.dart';
+import 'package:pey_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:pey_app/features/auth/domain/usecases/login_usecase.dart';
+import 'package:pey_app/features/auth/domain/usecases/register_usecase.dart';
+import 'package:pey_app/features/auth/presentation/pages/login_page.dart';
+import 'package:pey_app/features/auth/presentation/viewmodels/auth_view_model.dart';
+
+class _FakeAuthRepository implements AuthRepository {
+  @override
+  Future<UserEntity> login({required String email, required String password}) async {
+    return const UserEntity(id: '1', email: 'test@test.com', name: 'Test');
+  }
+
+  @override
+  Future<UserEntity> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    return const UserEntity(id: '1', email: 'test@test.com', name: 'Test');
+  }
+
+  @override
+  Future<void> logout() async {}
+}
+
+AuthViewModel _buildViewModel() {
+  final repo = _FakeAuthRepository();
+  return AuthViewModel(
+    loginUseCase: LoginUseCase(repo),
+    registerUseCase: RegisterUseCase(repo),
+  );
+}
+
+Widget _buildTestApp(Widget child, AuthViewModel vm) {
+  return ChangeNotifierProvider.value(
+    value: vm,
+    child: MaterialApp(home: child),
+  );
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const App());
+  testWidgets('LoginPage renders email and password fields', (tester) async {
+    await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Iniciar sesión'), findsOneWidget);
+    expect(find.text('Correo'), findsOneWidget);
+    expect(find.text('Contraseña'), findsOneWidget);
+    expect(find.text('Entrar'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('LoginPage shows error when fields are empty', (tester) async {
+    await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
+
+    await tester.tap(find.text('Entrar'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Ingresa tu correo'), findsOneWidget);
+    expect(find.text('Ingresa tu contraseña'), findsOneWidget);
+  });
+
+  testWidgets('LoginPage shows register link', (tester) async {
+    await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
+
+    expect(find.text('¿No tienes cuenta? Regístrate'), findsOneWidget);
   });
 }
