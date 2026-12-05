@@ -1,19 +1,27 @@
 import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/user_entity.dart';
+import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
+import '../../domain/usecases/logout_usecase.dart';
 import '../../domain/usecases/register_usecase.dart';
 import 'auth_status.dart';
 
 class AuthViewModel extends ChangeNotifier {
   final LoginUseCase _loginUseCase;
   final RegisterUseCase _registerUseCase;
+  final GetCurrentUserUseCase _getCurrentUserUseCase;
+  final LogoutUseCase _logoutUseCase;
 
   AuthViewModel({
     required LoginUseCase loginUseCase,
     required RegisterUseCase registerUseCase,
+    required GetCurrentUserUseCase getCurrentUserUseCase,
+    required LogoutUseCase logoutUseCase,
   })  : _loginUseCase = loginUseCase,
-        _registerUseCase = registerUseCase;
+        _registerUseCase = registerUseCase,
+        _getCurrentUserUseCase = getCurrentUserUseCase,
+        _logoutUseCase = logoutUseCase;
 
   AuthStatus _status = AuthStatus.idle;
   UserEntity? _user;
@@ -23,6 +31,17 @@ class AuthViewModel extends ChangeNotifier {
   UserEntity? get user => _user;
   String? get errorMessage => _errorMessage;
   bool get isAuthenticated => _status == AuthStatus.authenticated;
+
+  Future<void> checkSession() async {
+    _setLoading();
+    try {
+      _user = await _getCurrentUserUseCase();
+    } catch (_) {
+      _user = null;
+    }
+    _status = _user != null ? AuthStatus.authenticated : AuthStatus.unauthenticated;
+    notifyListeners();
+  }
 
   Future<void> login({required String email, required String password}) async {
     _setLoading();
@@ -50,9 +69,14 @@ class AuthViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void logout() {
+  Future<void> logout() async {
+    try {
+      await _logoutUseCase();
+    } catch (_) {
+      // La sesión local se cierra aunque falle la red.
+    }
     _user = null;
-    _status = AuthStatus.idle;
+    _status = AuthStatus.unauthenticated;
     _errorMessage = null;
     notifyListeners();
   }

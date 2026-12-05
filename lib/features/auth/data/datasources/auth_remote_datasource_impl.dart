@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/errors/failures.dart';
+import '../../../../core/network/auth_refresh_interceptor.dart';
 import '../dtos/login_request_dto.dart';
 import '../dtos/register_request_dto.dart';
 import '../dtos/user_response_dto.dart';
@@ -44,6 +45,20 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
             e.message ??
             'Error al registrarse',
       );
+    }
+  }
+
+  @override
+  Future<UserResponseDto?> getCurrentUser() async {
+    try {
+      final response = await _dio.get<dynamic>(
+        '/auth/me',
+        options: Options(extra: {AuthRefreshInterceptor.skipSessionExpiredKey: true}),
+      );
+      return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
+    } on DioException catch (e) {
+      if (e.response?.statusCode == 401) return null;
+      throw ServerFailure(e.message ?? 'No se pudo validar la sesión');
     }
   }
 

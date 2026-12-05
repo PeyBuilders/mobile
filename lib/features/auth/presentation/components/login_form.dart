@@ -33,6 +33,10 @@ class _LoginFormState extends State<LoginForm> {
           email: _emailController.text.trim(),
           password: _passwordController.text,
         );
+    if (!mounted) return;
+    if (context.read<AuthViewModel>().isAuthenticated) {
+      Navigator.of(context).pushNamedAndRemoveUntil(AppRouter.home, (_) => false);
+    }
   }
 
   @override

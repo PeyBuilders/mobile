@@ -24,7 +24,7 @@ class App extends StatelessWidget {
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
         onGenerateRoute: AppRouter.onGenerateRoute,
-        initialRoute: AppRouter.login,
+        initialRoute: AppRouter.gate,
       ),
     );
   }

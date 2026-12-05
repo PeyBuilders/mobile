@@ -1,1 +1,1 @@
-enum AuthStatus { idle, loading, authenticated, error }
+enum AuthStatus { idle, loading, authenticated, unauthenticated, error }
