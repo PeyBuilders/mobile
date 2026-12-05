@@ -14,8 +14,19 @@ class RevenueCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final delta = summary.revenue - summary.yesterdayRevenue;
-    final up = delta >= 0;
-    final deltaColor = up ? AppColors.success : AppColors.danger;
+    final up = delta > 0;
+    final same = delta == 0;
+    final deltaColor = same
+        ? AppColors.inkMuted
+        : up
+        ? AppColors.success
+        : AppColors.danger;
+    final deltaText = same
+        ? 'Igual que ayer'
+        : '${up ? '+' : '−'}${Formatters.money(delta.abs())} vs ayer';
+    final deltaLabel = same
+        ? 'Igual que ayer'
+        : '${up ? 'Sube' : 'Baja'} ${Formatters.money(delta.abs())} respecto a ayer';
     final sales = summary.salesCount == 1 ? '1 venta' : '${summary.salesCount} ventas';
 
     return Card(
@@ -40,25 +51,33 @@ class RevenueCard extends StatelessWidget {
               style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
             ),
             const SizedBox(height: 12),
-            Row(
-              children: [
-                ExcludeSemantics(
-                  child: Icon(
-                    up ? Icons.trending_up : Icons.trending_down,
-                    size: 18,
-                    color: deltaColor,
+            Semantics(
+              label: deltaLabel,
+              excludeSemantics: true,
+              child: Row(
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(
+                      same
+                          ? Icons.trending_flat
+                          : up
+                          ? Icons.trending_up
+                          : Icons.trending_down,
+                      size: 18,
+                      color: deltaColor,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  '${up ? '+' : '−'}${Formatters.money(delta.abs())} vs ayer',
-                  style: text.bodyMedium?.copyWith(
-                    color: deltaColor,
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: AppTheme.tabularFigures,
+                  const SizedBox(width: 6),
+                  Text(
+                    deltaText,
+                    style: text.bodyMedium?.copyWith(
+                      color: deltaColor,
+                      fontWeight: FontWeight.w600,
+                      fontFeatures: AppTheme.tabularFigures,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

@@ -6,11 +6,20 @@ import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/lane_entity.dart';
 
 class LaneCard extends StatelessWidget {
-  const LaneCard({super.key, required this.lane, required this.onRestock, required this.onEdit});
+  const LaneCard({
+    super.key,
+    required this.lane,
+    required this.onRestock,
+    required this.onEdit,
+    this.busy = false,
+  });
 
   final LaneEntity lane;
   final VoidCallback onRestock;
   final VoidCallback onEdit;
+
+  /// Mientras se guarda, los botones se deshabilitan.
+  final bool busy;
 
   @override
   Widget build(BuildContext context) {
@@ -96,18 +105,36 @@ class LaneCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-                    onPressed: onEdit,
-                    child: const Text('Editar'),
+                  child: Semantics(
+                    label: 'Editar carril ${lane.number}',
+                    button: true,
+                    excludeSemantics: true,
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                      onPressed: busy ? null : onEdit,
+                      child: const Text('Editar'),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(44)),
-                    onPressed: onRestock,
-                    child: const Text('Recargar'),
+                  child: Semantics(
+                    label: busy
+                        ? 'Guardando carril ${lane.number}'
+                        : 'Recargar carril ${lane.number}',
+                    button: true,
+                    excludeSemantics: true,
+                    child: FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                      onPressed: busy ? null : onRestock,
+                      child: busy
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Recargar'),
+                    ),
                   ),
                 ),
               ],

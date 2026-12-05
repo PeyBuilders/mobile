@@ -18,16 +18,21 @@ class _RestockDialogState extends State<RestockDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _controller = TextEditingController(
     text: '${widget.lane.capacity}',
-  );
+  )..selection = TextSelection(baseOffset: 0, extentOffset: '${widget.lane.capacity}'.length);
+  final _focus = FocusNode();
 
   @override
   void dispose() {
     _controller.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
   void _save() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      _focus.requestFocus();
+      return;
+    }
     Navigator.of(context).pop(int.parse(_controller.text.trim()));
   }
 
@@ -37,11 +42,13 @@ class _RestockDialogState extends State<RestockDialog> {
       title: Text('Recargar carril ${widget.lane.number}'),
       content: Form(
         key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: TextFormField(
           controller: _controller,
+          focusNode: _focus,
           autofocus: true,
           keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9 -]'))],
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           decoration: InputDecoration(
             labelText: 'Piezas en el carril',
             helperText: 'Capacidad: ${widget.lane.capacity}',

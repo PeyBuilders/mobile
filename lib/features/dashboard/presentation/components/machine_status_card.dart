@@ -34,9 +34,12 @@ class MachineStatusCard extends StatelessWidget {
               ),
             ),
             if (lastSeen != null)
-              Text(
-                'Última señal ${Formatters.time(lastSeen)}',
-                style: text.bodySmall?.copyWith(color: AppColors.inkMuted),
+              Flexible(
+                child: Text(
+                  'Última señal ${Formatters.time(lastSeen)}',
+                  textAlign: TextAlign.end,
+                  style: text.bodySmall?.copyWith(color: AppColors.inkMuted),
+                ),
               ),
           ],
         ),

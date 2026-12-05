@@ -19,6 +19,7 @@ class SaleDetailViewModel extends ChangeNotifier {
   String? _errorMessage;
   bool _isResolving = false;
   int? _saleId;
+  bool _disposed = false;
 
   SaleDetailStatus get status => _status;
   SaleEntity? get sale => _sale;
@@ -29,7 +30,7 @@ class SaleDetailViewModel extends ChangeNotifier {
     _saleId = id;
     _status = SaleDetailStatus.loading;
     _errorMessage = null;
-    notifyListeners();
+    _notify();
     try {
       _sale = await _getSale(id);
       _status = SaleDetailStatus.loaded;
@@ -37,7 +38,7 @@ class SaleDetailViewModel extends ChangeNotifier {
       _errorMessage = _message(e);
       _status = SaleDetailStatus.error;
     }
-    notifyListeners();
+    _notify();
   }
 
   Future<void> retry() async {
@@ -51,7 +52,7 @@ class SaleDetailViewModel extends ChangeNotifier {
     if (current == null || _isResolving) return false;
     _isResolving = true;
     _errorMessage = null;
-    notifyListeners();
+    _notify();
     try {
       _sale = await _resolveSale(current.id);
       return true;
@@ -60,9 +61,19 @@ class SaleDetailViewModel extends ChangeNotifier {
       return false;
     } finally {
       _isResolving = false;
-      notifyListeners();
+      _notify();
     }
   }
 
   String _message(Object e) => e is Failure ? e.message : 'Sin conexión';
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
 }

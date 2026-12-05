@@ -19,16 +19,24 @@ class _EditLaneDialogState extends State<EditLaneDialog> {
   late final TextEditingController _price = TextEditingController(
     text: widget.lane.price.toStringAsFixed(2),
   );
+  final _nameFocus = FocusNode();
+  final _priceFocus = FocusNode();
 
   @override
   void dispose() {
     _name.dispose();
     _price.dispose();
+    _nameFocus.dispose();
+    _priceFocus.dispose();
     super.dispose();
   }
 
   void _save() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      // Lleva al lector de pantalla y al teclado al primer campo con error.
+      (Validators.productName(_name.text) != null ? _nameFocus : _priceFocus).requestFocus();
+      return;
+    }
     Navigator.of(context).pop((_name.text.trim(), Validators.parsePrice(_price.text)));
   }
 
@@ -38,11 +46,14 @@ class _EditLaneDialogState extends State<EditLaneDialog> {
       title: Text('Editar carril ${widget.lane.number}'),
       content: Form(
         key: _formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextFormField(
               controller: _name,
+              focusNode: _nameFocus,
+              textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.sentences,
               decoration: const InputDecoration(labelText: 'Producto'),
               validator: Validators.productName,
@@ -50,6 +61,7 @@ class _EditLaneDialogState extends State<EditLaneDialog> {
             const SizedBox(height: 12),
             TextFormField(
               controller: _price,
+              focusNode: _priceFocus,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               decoration: const InputDecoration(labelText: 'Precio', prefixText: r'$ '),
               validator: Validators.price,

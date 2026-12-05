@@ -25,6 +25,10 @@ class SaleEntity {
     this.codiReference,
   });
 
+  /// El cliente pagó (aunque el producto no se haya entregado).
+  bool get isCollected =>
+      status == SaleStatus.paid || status == SaleStatus.delivered || status == SaleStatus.failed;
+
   /// Pago cobrado sin producto entregado que el dueño no ha atendido.
   bool get needsAttention => status == SaleStatus.failed && resolvedAt == null;
 }

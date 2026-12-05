@@ -9,7 +9,9 @@ class Formatters {
   static String money(double amount) =>
       NumberFormat.currency(locale: _locale, symbol: r'$', decimalDigits: 2).format(amount);
 
-  static String time(DateTime date) => DateFormat('HH:mm', _locale).format(date);
+  /// 24 h, igual en cualquier idioma; no depende de cargar datos de locale.
+  static String time(DateTime date) =>
+      '${date.hour.toString().padLeft(2, '0')}:${date.minute.toString().padLeft(2, '0')}';
 
   static String dayMonth(DateTime date) =>
       DateFormat('d MMM', _locale).format(date).replaceAll('.', '');

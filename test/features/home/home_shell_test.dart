@@ -24,7 +24,7 @@ import 'package:pey_app/features/sales/presentation/viewmodels/sales_view_model.
 void main() {
   setUpAll(() => initializeDateFormatting('es_MX'));
 
-  testWidgets('cambiar a Ventas detiene el polling de Hoy y arranca el de Ventas', (tester) async {
+  testWidgets('Hoy sigue consultando para el aviso; Ventas e Inventario solo si están visibles', (tester) async {
     final store = FakeMachineStore(random: Random(1), saleProbability: 0);
     final dashboard = DashboardViewModel(
       getTodaySummary: GetTodaySummaryUseCase(
@@ -60,8 +60,9 @@ void main() {
     await tester.tap(find.text('Ventas'));
     await tester.pump();
 
-    expect(dashboard.isPolling, isFalse);
+    expect(dashboard.isPolling, isTrue);
     expect(sales.isPolling, isTrue);
+    expect(inventory.isPolling, isFalse);
 
     await tester.tap(find.text('Inventario'));
     await tester.pump();

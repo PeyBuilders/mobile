@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/sale_entity.dart';
+import '../../domain/entities/sale_status.dart';
 import 'sale_status_chip.dart';
 
 /// Renglón de una venta: producto, carril, hora, monto y estado.
@@ -44,9 +45,14 @@ class SaleCard extends StatelessWidget {
               children: [
                 Text(
                   Formatters.money(sale.amount),
+                  // Lo no cobrado se atenúa: no es dinero recibido.
                   style: text.titleSmall?.copyWith(
                     fontWeight: FontWeight.w600,
                     fontFeatures: AppTheme.tabularFigures,
+                    color: sale.isCollected ? null : AppColors.inkMuted,
+                    decoration: sale.status == SaleStatus.expired
+                        ? TextDecoration.lineThrough
+                        : null,
                   ),
                 ),
                 const SizedBox(height: 4),

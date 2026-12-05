@@ -29,7 +29,7 @@ class SalesPage extends StatelessWidget {
     }
 
     final sales = vm.sales;
-    final total = sales.fold<double>(0, (sum, s) => sum + s.amount);
+    final collected = sales.where((s) => s.isCollected).fold<double>(0, (sum, s) => sum + s.amount);
     final text = Theme.of(context).textTheme;
     final header = <Widget>[
       if (vm.isStale)
@@ -41,7 +41,7 @@ class SalesPage extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
         child: Text(
           '${sales.length == 1 ? '1 venta registrada' : '${sales.length} ventas registradas'}'
-          ' · ${Formatters.money(total)}',
+          ' · ${Formatters.money(collected)} cobrados',
           style: text.bodyMedium?.copyWith(
             color: AppColors.inkMuted,
             fontFeatures: AppTheme.tabularFigures,

@@ -18,6 +18,24 @@ class SaleDetailPage extends StatelessWidget {
   String _timeOrDash(DateTime? date) => date == null ? '—' : Formatters.time(date);
 
   Future<void> _resolve(BuildContext context, SaleDetailViewModel vm) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('¿Ya revisaste esta venta?'),
+        content: const Text('Dejará de aparecer en las alertas.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Sí, marcar atendida'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
     final ok = await vm.resolve();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
@@ -85,7 +103,11 @@ class SaleDetailPage extends StatelessWidget {
                 SaleDetailRow(label: 'Entregada', value: _timeOrDash(sale.deliveredAt)),
                 if (sale.resolvedAt != null)
                   SaleDetailRow(label: 'Atendida', value: _timeOrDash(sale.resolvedAt)),
-                SaleDetailRow(label: 'Referencia CoDi', value: sale.codiReference ?? '—'),
+                SaleDetailRow(
+                  label: 'Referencia CoDi',
+                  value: sale.codiReference ?? '—',
+                  copyLabel: sale.codiReference == null ? null : 'Copiar referencia',
+                ),
               ],
             ),
           ),
@@ -117,7 +139,11 @@ class SaleDetailPage extends StatelessWidget {
                       ? const SizedBox(
                           width: 20,
                           height: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                            semanticsLabel: 'Guardando',
+                          ),
                         )
                       : const Text('Marcar como atendida'),
                 ),

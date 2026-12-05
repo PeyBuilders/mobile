@@ -79,6 +79,7 @@ class InventoryPage extends StatelessWidget {
               lane: lane,
               onRestock: () => _restock(context, lane),
               onEdit: () => _edit(context, lane),
+              busy: vm.busyLaneId == lane.id,
             ),
             const SizedBox(height: 12),
           ],
