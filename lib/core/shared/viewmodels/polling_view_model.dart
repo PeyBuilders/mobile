@@ -45,8 +45,19 @@ abstract class PollingViewModel<T> extends ChangeNotifier {
   @protected
   void didLoad(T? previous, T current) {}
 
-  Future<void> refresh() async {
+  /// Reintento pedido por el usuario desde la pantalla de error.
+  Future<void> retry() {
     if (_data == null) {
+      _status = LoadStatus.loading;
+      _notify();
+    }
+    return refresh();
+  }
+
+  Future<void> refresh() async {
+    // Solo la primera carga muestra "cargando"; la consulta periódica no
+    // reemplaza un error visible por el indicador.
+    if (_status == LoadStatus.initial) {
       _status = LoadStatus.loading;
       _notify();
     }

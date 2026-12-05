@@ -6,3 +6,6 @@ import 'package:dio/dio.dart';
 Future<void> configureSessionCookies(Dio dio) async {
   dio.httpClientAdapter = BrowserHttpClientAdapter(withCredentials: true);
 }
+
+/// Web: las cookies `HttpOnly` solo las borra el servidor con `/auth/logout`.
+Future<void> clearSessionCookies() async {}

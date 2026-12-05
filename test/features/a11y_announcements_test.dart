@@ -36,7 +36,11 @@ class _ScriptedRepo implements DashboardRepository {
   }
 }
 
-const _paid81 = AlertEntity(type: AlertType.paidNotDelivered, saleId: 81, message: 'Pago de \$20 sin entregar');
+const _paid81 = AlertEntity(
+  type: AlertType.paidNotDelivered,
+  saleId: 81,
+  message: 'Pago de \$20 sin entregar',
+);
 const _low2 = AlertEntity(type: AlertType.lowStock, laneId: 2, message: 'Carril 2: quedan 2');
 
 Future<List<String>> _announcementsAfter(List<Object> responses) async {
@@ -79,11 +83,7 @@ void main() {
   });
 
   test('el cambio de máquina en línea a desconectada se anuncia', () async {
-    final heard = await _announcementsAfter([
-      _summary(),
-      _summary(online: false),
-      _summary(),
-    ]);
+    final heard = await _announcementsAfter([_summary(), _summary(online: false), _summary()]);
     expect(heard, ['Máquina desconectada', 'Máquina en línea']);
   });
 
@@ -97,7 +97,11 @@ void main() {
       capacity: 10,
       lowStockThreshold: 2,
     );
-    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: EditLaneDialog(lane: lane))));
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: EditLaneDialog(lane: lane)),
+      ),
+    );
 
     await tester.enterText(find.byType(TextFormField).first, '');
     await tester.tap(find.byType(TextFormField).last);

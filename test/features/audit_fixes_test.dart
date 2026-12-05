@@ -103,7 +103,10 @@ void main() {
 
   testWidgets('Marcar como atendida pide confirmación antes de guardar', (tester) async {
     final repo = _SalesRepo([_sale(9, SaleStatus.failed)]);
-    final vm = SaleDetailViewModel(getSale: GetSaleUseCase(repo), resolveSale: ResolveSaleUseCase(repo));
+    final vm = SaleDetailViewModel(
+      getSale: GetSaleUseCase(repo),
+      resolveSale: ResolveSaleUseCase(repo),
+    );
     await vm.load(9);
     await tester.pumpWidget(_wrap(vm, const SaleDetailPage()));
 
@@ -124,14 +127,19 @@ void main() {
 
   testWidgets('la referencia CoDi se puede copiar', (tester) async {
     String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (
+      call,
+    ) async {
       if (call.method == 'Clipboard.setData') {
         copied = (call.arguments as Map)['text'] as String?;
       }
       return null;
     });
     final repo = _SalesRepo([_sale(9, SaleStatus.failed)]);
-    final vm = SaleDetailViewModel(getSale: GetSaleUseCase(repo), resolveSale: ResolveSaleUseCase(repo));
+    final vm = SaleDetailViewModel(
+      getSale: GetSaleUseCase(repo),
+      resolveSale: ResolveSaleUseCase(repo),
+    );
     await vm.load(9);
     await tester.pumpWidget(_wrap(vm, const SaleDetailPage()));
 
@@ -163,14 +171,18 @@ void main() {
     final store = FakeMachineStore(random: Random(1), saleProbability: 0);
     final inventoryRepo = InventoryRepositoryImpl(InventoryFakeDatasourceImpl(store));
     final dashboard = DashboardViewModel(
-      getTodaySummary: GetTodaySummaryUseCase(DashboardRepositoryImpl(DashboardFakeDatasourceImpl(store))),
+      getTodaySummary: GetTodaySummaryUseCase(
+        DashboardRepositoryImpl(DashboardFakeDatasourceImpl(store)),
+      ),
     );
     await tester.pumpWidget(
       MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: dashboard),
           ChangeNotifierProvider.value(
-            value: SalesViewModel(getSales: GetSalesUseCase(SalesRepositoryImpl(SalesFakeDatasourceImpl(store)))),
+            value: SalesViewModel(
+              getSales: GetSalesUseCase(SalesRepositoryImpl(SalesFakeDatasourceImpl(store))),
+            ),
           ),
           ChangeNotifierProvider.value(
             value: InventoryViewModel(

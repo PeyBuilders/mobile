@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/errors/failures.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
 import '../../domain/usecases/login_usecase.dart';
@@ -49,7 +50,7 @@ class AuthViewModel extends ChangeNotifier {
       _user = await _loginUseCase(email: email, password: password);
       _status = AuthStatus.authenticated;
     } catch (e) {
-      _setError(e.toString());
+      _setError(_messageOf(e, 'No se pudo iniciar sesión'));
     }
     notifyListeners();
   }
@@ -64,7 +65,7 @@ class AuthViewModel extends ChangeNotifier {
       _user = await _registerUseCase(name: name, email: email, password: password);
       _status = AuthStatus.authenticated;
     } catch (e) {
-      _setError(e.toString());
+      _setError(_messageOf(e, 'No se pudo crear la cuenta'));
     }
     notifyListeners();
   }
@@ -80,6 +81,8 @@ class AuthViewModel extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
   }
+
+  String _messageOf(Object e, String fallback) => e is Failure ? e.message : fallback;
 
   void _setLoading() {
     _status = AuthStatus.loading;

@@ -8,5 +8,11 @@ import 'package:path_provider/path_provider.dart';
 Future<void> configureSessionCookies(Dio dio) async {
   final dir = await getApplicationSupportDirectory();
   final jar = PersistCookieJar(storage: FileStorage('${dir.path}/cookies/'));
+  _jar = jar;
   dio.interceptors.add(CookieManager(jar));
 }
+
+PersistCookieJar? _jar;
+
+/// Borra la sesión guardada en el dispositivo (al cerrar sesión).
+Future<void> clearSessionCookies() async => _jar?.deleteAll();

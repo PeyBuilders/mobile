@@ -24,7 +24,7 @@ class SalesPage extends StatelessWidget {
 
     if (vm.data == null) {
       return vm.status == LoadStatus.error
-          ? AppErrorView(message: vm.errorMessage ?? 'Sin conexión', onRetry: vm.refresh)
+          ? AppErrorView(message: vm.errorMessage ?? 'Sin conexión', onRetry: vm.retry)
           : const AppLoadingView(label: 'Cargando ventas');
     }
 

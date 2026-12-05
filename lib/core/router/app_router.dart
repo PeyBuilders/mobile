@@ -28,7 +28,14 @@ class AppRouter {
       case home:
         return MaterialPageRoute(settings: settings, builder: (_) => const HomePage());
       case saleDetail:
-        final saleId = settings.arguments as int;
+        final saleId = settings.arguments;
+        // En web, recargar en /sale llega sin id: se vuelve al inicio.
+        if (saleId is! int) {
+          return MaterialPageRoute(
+            settings: const RouteSettings(name: gate),
+            builder: (_) => const SessionGatePage(),
+          );
+        }
         return MaterialPageRoute(
           settings: settings,
           builder: (_) => ChangeNotifierProvider(

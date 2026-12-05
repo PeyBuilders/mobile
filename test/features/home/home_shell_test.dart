@@ -24,7 +24,9 @@ import 'package:pey_app/features/sales/presentation/viewmodels/sales_view_model.
 void main() {
   setUpAll(() => initializeDateFormatting('es_MX'));
 
-  testWidgets('Hoy sigue consultando para el aviso; Ventas e Inventario solo si están visibles', (tester) async {
+  testWidgets('Hoy sigue consultando para el aviso; Ventas e Inventario solo si están visibles', (
+    tester,
+  ) async {
     final store = FakeMachineStore(random: Random(1), saleProbability: 0);
     final dashboard = DashboardViewModel(
       getTodaySummary: GetTodaySummaryUseCase(
