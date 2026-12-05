@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'app.dart';
 import 'core/di/injection_container.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  setupDependencies();
+  await setupDependencies();
   runApp(
     DevicePreview(
       enabled: !kReleaseMode,

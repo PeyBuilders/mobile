@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'core/di/injection_container.dart';
 import 'core/router/app_router.dart';
+import 'core/router/navigation_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/viewmodels/auth_view_model.dart';
 
@@ -18,6 +19,7 @@ class App extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Pey App',
+        navigatorKey: NavigationService.navigatorKey,
         theme: AppTheme.light,
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
