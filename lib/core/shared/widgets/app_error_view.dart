@@ -18,7 +18,11 @@ class AppErrorView extends StatelessWidget {
           children: [
             const Icon(Icons.cloud_off_outlined, size: 40, color: AppColors.inkMuted),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,

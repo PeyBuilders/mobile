@@ -35,10 +35,10 @@ class DashboardPage extends StatelessWidget {
   ];
 
   VoidCallback? _onTapAlert(AlertEntity alert) => switch (alert.type) {
-        AlertType.paidNotDelivered when alert.saleId != null => () => onOpenSale(alert.saleId!),
-        AlertType.lowStock || AlertType.outOfStock => onOpenInventory,
-        _ => null,
-      };
+    AlertType.paidNotDelivered when alert.saleId != null => () => onOpenSale(alert.saleId!),
+    AlertType.lowStock || AlertType.outOfStock => onOpenInventory,
+    _ => null,
+  };
 
   @override
   Widget build(BuildContext context) {

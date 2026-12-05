@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 /// reintenta la petición. Si no se puede renovar, avisa con [onSessionExpired].
 class AuthRefreshInterceptor extends Interceptor {
   AuthRefreshInterceptor(this._dio, {required void Function() onSessionExpired})
-      : _onSessionExpired = onSessionExpired;
+    : _onSessionExpired = onSessionExpired;
 
   /// Marca una petición para que su 401 no dispare [onSessionExpired]
   /// (por ejemplo, la validación de sesión al abrir la app).
@@ -57,8 +57,7 @@ class AuthRefreshInterceptor extends Interceptor {
     }
   }
 
-  Future<bool> _refresh() =>
-      _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
+  Future<bool> _refresh() => _refreshing ??= _doRefresh().whenComplete(() => _refreshing = null);
 
   Future<bool> _doRefresh() async {
     try {

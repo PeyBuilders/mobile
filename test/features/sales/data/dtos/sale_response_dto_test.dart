@@ -3,16 +3,16 @@ import 'package:pey_app/features/sales/data/dtos/sale_response_dto.dart';
 import 'package:pey_app/features/sales/domain/entities/sale_status.dart';
 
 Map<String, dynamic> _json({String status = 'PAID', Object amount = 20.0}) => {
-      'id': 81,
-      'laneId': 2,
-      'productName': 'Papas',
-      'amount': amount,
-      'status': status,
-      'createdAt': '2026-12-08T13:01:10-06:00',
-      'paidAt': '2026-12-08T13:01:40-06:00',
-      'deliveredAt': null,
-      'codiReference': 'ABC123',
-    };
+  'id': 81,
+  'laneId': 2,
+  'productName': 'Papas',
+  'amount': amount,
+  'status': status,
+  'createdAt': '2026-12-08T13:01:10-06:00',
+  'paidAt': '2026-12-08T13:01:40-06:00',
+  'deliveredAt': null,
+  'codiReference': 'ABC123',
+};
 
 void main() {
   test('status "PAID" → SaleStatus.paid; "ALGO_NUEVO" → SaleStatus.unknown', () {
@@ -42,9 +42,10 @@ void main() {
   test('needsAttention solo con failed sin resolver', () {
     final failed = SaleResponseDto.fromJson(_json(status: 'FAILED')).toEntity();
     expect(failed.needsAttention, isTrue);
-    final resolved = SaleResponseDto.fromJson(
-      {..._json(status: 'FAILED'), 'resolvedAt': '2026-12-08T14:00:00-06:00'},
-    ).toEntity();
+    final resolved = SaleResponseDto.fromJson({
+      ..._json(status: 'FAILED'),
+      'resolvedAt': '2026-12-08T14:00:00-06:00',
+    }).toEntity();
     expect(resolved.needsAttention, isFalse);
   });
 }

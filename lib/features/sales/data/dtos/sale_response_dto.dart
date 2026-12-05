@@ -28,17 +28,17 @@ class SaleResponseDto {
   });
 
   factory SaleResponseDto.fromJson(Map<String, dynamic> json) => SaleResponseDto(
-        id: json['id'] as int,
-        laneId: json['laneId'] as int,
-        productName: json['productName'] as String,
-        amount: JsonReader.toDouble(json['amount']),
-        status: json['status'] as String,
-        createdAt: JsonReader.toLocalDate(json['createdAt']),
-        paidAt: JsonReader.toLocalDateOrNull(json['paidAt']),
-        deliveredAt: JsonReader.toLocalDateOrNull(json['deliveredAt']),
-        resolvedAt: JsonReader.toLocalDateOrNull(json['resolvedAt']),
-        codiReference: json['codiReference'] as String?,
-      );
+    id: json['id'] as int,
+    laneId: json['laneId'] as int,
+    productName: json['productName'] as String,
+    amount: JsonReader.toDouble(json['amount']),
+    status: json['status'] as String,
+    createdAt: JsonReader.toLocalDate(json['createdAt']),
+    paidAt: JsonReader.toLocalDateOrNull(json['paidAt']),
+    deliveredAt: JsonReader.toLocalDateOrNull(json['deliveredAt']),
+    resolvedAt: JsonReader.toLocalDateOrNull(json['resolvedAt']),
+    codiReference: json['codiReference'] as String?,
+  );
 
   static const Map<String, SaleStatus> _statuses = {
     'CREATED': SaleStatus.created,
@@ -50,15 +50,15 @@ class SaleResponseDto {
   };
 
   SaleEntity toEntity() => SaleEntity(
-        id: id,
-        laneId: laneId,
-        productName: productName,
-        amount: amount,
-        status: _statuses[status] ?? SaleStatus.unknown,
-        createdAt: createdAt,
-        paidAt: paidAt,
-        deliveredAt: deliveredAt,
-        resolvedAt: resolvedAt,
-        codiReference: codiReference,
-      );
+    id: id,
+    laneId: laneId,
+    productName: productName,
+    amount: amount,
+    status: _statuses[status] ?? SaleStatus.unknown,
+    createdAt: createdAt,
+    paidAt: paidAt,
+    deliveredAt: deliveredAt,
+    resolvedAt: resolvedAt,
+    codiReference: codiReference,
+  );
 }

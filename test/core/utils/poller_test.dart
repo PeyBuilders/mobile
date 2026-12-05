@@ -6,10 +6,8 @@ void main() {
   test('start ejecuta de inmediato y luego cada 5 s', () {
     fakeAsync((async) {
       var calls = 0;
-      final poller = Poller(
-        interval: const Duration(seconds: 5),
-        action: () async => calls++,
-      )..start();
+      final poller = Poller(interval: const Duration(seconds: 5), action: () async => calls++)
+        ..start();
 
       async.flushMicrotasks();
       expect(calls, 1);
@@ -46,10 +44,8 @@ void main() {
   test('stop detiene las ejecuciones', () {
     fakeAsync((async) {
       var calls = 0;
-      final poller = Poller(
-        interval: const Duration(seconds: 5),
-        action: () async => calls++,
-      )..start();
+      final poller = Poller(interval: const Duration(seconds: 5), action: () async => calls++)
+        ..start();
       async.flushMicrotasks();
       poller.stop();
       async.elapse(const Duration(seconds: 20));
@@ -61,10 +57,7 @@ void main() {
   test('start dos veces no duplica el temporizador', () {
     fakeAsync((async) {
       var calls = 0;
-      final poller = Poller(
-        interval: const Duration(seconds: 5),
-        action: () async => calls++,
-      )
+      final poller = Poller(interval: const Duration(seconds: 5), action: () async => calls++)
         ..start()
         ..start();
       async.elapse(const Duration(seconds: 5));

@@ -7,11 +7,9 @@ import '../../domain/usecases/resolve_sale_usecase.dart';
 import 'sale_detail_status.dart';
 
 class SaleDetailViewModel extends ChangeNotifier {
-  SaleDetailViewModel({
-    required GetSaleUseCase getSale,
-    required ResolveSaleUseCase resolveSale,
-  })  : _getSale = getSale,
-        _resolveSale = resolveSale;
+  SaleDetailViewModel({required GetSaleUseCase getSale, required ResolveSaleUseCase resolveSale})
+    : _getSale = getSale,
+      _resolveSale = resolveSale;
 
   final GetSaleUseCase _getSale;
   final ResolveSaleUseCase _resolveSale;

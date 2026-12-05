@@ -7,6 +7,7 @@ import '../data/datasources/dashboard_remote_datasource_impl.dart';
 import '../data/repositories/dashboard_repository_impl.dart';
 import '../domain/repositories/dashboard_repository.dart';
 import '../domain/usecases/get_today_summary_usecase.dart';
+import '../presentation/viewmodels/dashboard_view_model.dart';
 
 void setupDashboardDependencies(GetIt sl) {
   sl.registerLazySingleton<DashboardRemoteDatasource>(
@@ -16,4 +17,5 @@ void setupDashboardDependencies(GetIt sl) {
   );
   sl.registerLazySingleton<DashboardRepository>(() => DashboardRepositoryImpl(sl()));
   sl.registerLazySingleton(() => GetTodaySummaryUseCase(sl()));
+  sl.registerFactory(() => DashboardViewModel(getTodaySummary: sl()));
 }

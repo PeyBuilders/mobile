@@ -7,6 +7,5 @@ class JsonReader {
 
   static DateTime toLocalDate(Object? value) => DateTime.parse(value as String).toLocal();
 
-  static DateTime? toLocalDateOrNull(Object? value) =>
-      value == null ? null : toLocalDate(value);
+  static DateTime? toLocalDateOrNull(Object? value) => value == null ? null : toLocalDate(value);
 }

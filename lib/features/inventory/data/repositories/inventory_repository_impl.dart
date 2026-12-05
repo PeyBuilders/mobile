@@ -17,10 +17,12 @@ class InventoryRepositoryImpl implements InventoryRepository {
       (await _datasource.restock(laneId, RestockRequestDto(stock: stock))).toEntity();
 
   @override
-  Future<LaneEntity> updateLane(int laneId, {required String productName, required double price}) async =>
-      (await _datasource.updateLane(
-        laneId,
-        UpdateLaneRequestDto(productName: productName, price: price),
-      ))
-          .toEntity();
+  Future<LaneEntity> updateLane(
+    int laneId, {
+    required String productName,
+    required double price,
+  }) async => (await _datasource.updateLane(
+    laneId,
+    UpdateLaneRequestDto(productName: productName, price: price),
+  )).toEntity();
 }

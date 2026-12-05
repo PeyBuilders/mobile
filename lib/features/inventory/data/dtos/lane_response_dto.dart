@@ -21,22 +21,22 @@ class LaneResponseDto {
   });
 
   factory LaneResponseDto.fromJson(Map<String, dynamic> json) => LaneResponseDto(
-        id: json['id'] as int,
-        number: json['number'] as int,
-        productName: json['productName'] as String,
-        price: JsonReader.toDouble(json['price']),
-        stock: json['stock'] as int,
-        capacity: json['capacity'] as int,
-        lowStockThreshold: json['lowStockThreshold'] as int,
-      );
+    id: json['id'] as int,
+    number: json['number'] as int,
+    productName: json['productName'] as String,
+    price: JsonReader.toDouble(json['price']),
+    stock: json['stock'] as int,
+    capacity: json['capacity'] as int,
+    lowStockThreshold: json['lowStockThreshold'] as int,
+  );
 
   LaneEntity toEntity() => LaneEntity(
-        id: id,
-        number: number,
-        productName: productName,
-        price: price,
-        stock: stock,
-        capacity: capacity,
-        lowStockThreshold: lowStockThreshold,
-      );
+    id: id,
+    number: number,
+    productName: productName,
+    price: price,
+    stock: stock,
+    capacity: capacity,
+    lowStockThreshold: lowStockThreshold,
+  );
 }

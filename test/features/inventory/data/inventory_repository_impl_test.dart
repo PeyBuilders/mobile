@@ -46,7 +46,8 @@ void main() {
 
   test('updateLane envía nombre y precio', () async {
     final ds = _FakeDatasource();
-    final lane = await InventoryRepositoryImpl(ds).updateLane(1, productName: 'Chicles', price: 12.5);
+    final lane = await InventoryRepositoryImpl(ds)
+        .updateLane(1, productName: 'Chicles', price: 12.5);
     expect(ds.lastUpdate?.toJson(), {'productName': 'Chicles', 'price': 12.5});
     expect(lane.productName, 'Chicles');
   });

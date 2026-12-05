@@ -13,17 +13,21 @@ import 'package:pey_app/features/sales/presentation/pages/sales_page.dart';
 import 'package:pey_app/features/sales/presentation/viewmodels/sale_detail_view_model.dart';
 import 'package:pey_app/features/sales/presentation/viewmodels/sales_view_model.dart';
 
-SaleEntity _sale(int id, int minute, {SaleStatus status = SaleStatus.delivered, DateTime? resolvedAt}) =>
-    SaleEntity(
-      id: id,
-      laneId: 1,
-      productName: 'Gomitas',
-      amount: 15,
-      status: status,
-      createdAt: DateTime(2026, 12, 8, 12, minute),
-      resolvedAt: resolvedAt,
-      codiReference: 'CODI$id',
-    );
+SaleEntity _sale(
+  int id,
+  int minute, {
+  SaleStatus status = SaleStatus.delivered,
+  DateTime? resolvedAt,
+}) => SaleEntity(
+  id: id,
+  laneId: 1,
+  productName: 'Gomitas',
+  amount: 15,
+  status: status,
+  createdAt: DateTime(2026, 12, 8, 12, minute),
+  resolvedAt: resolvedAt,
+  codiReference: 'CODI$id',
+);
 
 class _FakeSalesRepository implements SalesRepository {
   _FakeSalesRepository(this.sales);
@@ -45,22 +49,23 @@ class _FakeSalesRepository implements SalesRepository {
       _sale(id, 0, status: SaleStatus.failed, resolvedAt: DateTime(2026, 12, 8, 13));
 }
 
-SaleDetailViewModel _detailVm(_FakeSalesRepository repo) => SaleDetailViewModel(
-      getSale: GetSaleUseCase(repo),
-      resolveSale: ResolveSaleUseCase(repo),
-    );
+SaleDetailViewModel _detailVm(_FakeSalesRepository repo) =>
+    SaleDetailViewModel(getSale: GetSaleUseCase(repo), resolveSale: ResolveSaleUseCase(repo));
 
 Widget _wrap<T extends ChangeNotifier>(T vm, Widget child) => ChangeNotifierProvider<T>.value(
-      value: vm,
-      child: MaterialApp(home: Scaffold(body: child)),
-    );
+  value: vm,
+  child: MaterialApp(home: Scaffold(body: child)),
+);
 
 void main() {
   setUpAll(() => initializeDateFormatting('es_MX'));
 
   test('ventas se ordenan por createdAt descendente y se piden del día de hoy', () async {
     final repo = _FakeSalesRepository([_sale(1, 5), _sale(2, 30), _sale(3, 10)]);
-    final vm = SalesViewModel(getSales: GetSalesUseCase(repo), today: () => DateTime(2026, 12, 8, 13));
+    final vm = SalesViewModel(
+      getSales: GetSalesUseCase(repo),
+      today: () => DateTime(2026, 12, 8, 13),
+    );
     await vm.refresh();
 
     expect(vm.sales.map((s) => s.id), [2, 3, 1]);
@@ -89,10 +94,7 @@ void main() {
   });
 
   testWidgets('botón "Marcar como atendida" solo con venta failed sin resolver', (tester) async {
-    final repo = _FakeSalesRepository([
-      _sale(9, 0, status: SaleStatus.failed),
-      _sale(10, 1),
-    ]);
+    final repo = _FakeSalesRepository([_sale(9, 0, status: SaleStatus.failed), _sale(10, 1)]);
 
     final failedVm = _detailVm(repo);
     await failedVm.load(9);

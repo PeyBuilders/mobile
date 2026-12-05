@@ -17,9 +17,7 @@ void setupAuthDependencies(GetIt sl) {
     () => AppConfig.useFakeData ? AuthFakeDatasourceImpl() : AuthRemoteDatasourceImpl(sl()),
   );
 
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(sl()),
-  );
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
 
   sl.registerLazySingleton(() => LoginUseCase(sl()));
   sl.registerLazySingleton(() => RegisterUseCase(sl()));

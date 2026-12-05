@@ -4,12 +4,9 @@ import 'dart:math';
 /// (`USE_FAKE_DATA=true`). Devuelve JSON con el formato exacto del contrato,
 /// así los datasources falsos pasan por los mismos DTOs que los reales.
 class FakeMachineStore {
-  FakeMachineStore({
-    Random? random,
-    DateTime Function()? now,
-    this.saleProbability = 0.3,
-  })  : _random = random ?? Random(),
-        _now = now ?? DateTime.now {
+  FakeMachineStore({Random? random, DateTime Function()? now, this.saleProbability = 0.3})
+    : _random = random ?? Random(),
+      _now = now ?? DateTime.now {
     _seed();
   }
 
@@ -101,8 +98,11 @@ class FakeMachineStore {
 
     for (var i = 1; i <= 12; i++) {
       final lane = _lanes[_random.nextInt(_lanes.length)];
-      _addSale(lane, i == 5 ? 'EXPIRED' : 'DELIVERED',
-          yesterdayMorning.add(Duration(minutes: i * 37)));
+      _addSale(
+        lane,
+        i == 5 ? 'EXPIRED' : 'DELIVERED',
+        yesterdayMorning.add(Duration(minutes: i * 37)),
+      );
     }
     for (var i = 15; i >= 1; i--) {
       var created = now.subtract(Duration(minutes: i * 17));
@@ -120,14 +120,14 @@ class FakeMachineStore {
   }
 
   Map<String, dynamic> _lane(int id, String product, double price, int stock) => {
-        'id': id,
-        'number': id,
-        'productName': product,
-        'price': price,
-        'stock': stock,
-        'capacity': 10,
-        'lowStockThreshold': 2,
-      };
+    'id': id,
+    'number': id,
+    'productName': product,
+    'price': price,
+    'stock': stock,
+    'capacity': 10,
+    'lowStockThreshold': 2,
+  };
 
   void _addSale(Map<String, dynamic> lane, String status, DateTime createdAt) {
     final paid = _paidStatuses.contains(status);
@@ -140,8 +140,9 @@ class FakeMachineStore {
       'status': status,
       'createdAt': _iso(createdAt),
       'paidAt': paid ? _iso(createdAt.add(const Duration(seconds: 30))) : null,
-      'deliveredAt':
-          status == 'DELIVERED' ? _iso(createdAt.add(const Duration(seconds: 35))) : null,
+      'deliveredAt': status == 'DELIVERED'
+          ? _iso(createdAt.add(const Duration(seconds: 35)))
+          : null,
       'resolvedAt': null,
       'codiReference': paid ? 'CODI${(100000 + id * 7919) % 1000000}' : null,
     });
@@ -183,19 +184,18 @@ class FakeMachineStore {
     return _sales.where((s) {
       final created = DateTime.parse(s['createdAt'] as String).toLocal();
       return created.year == day.year && created.month == day.month && created.day == day.day;
-    }).toList()
-      ..sort((a, b) => (b['createdAt'] as String).compareTo(a['createdAt'] as String));
+    }).toList()..sort((a, b) => (b['createdAt'] as String).compareTo(a['createdAt'] as String));
   }
 
   Map<String, dynamic> _findSale(int id) => _sales.firstWhere(
-        (s) => s['id'] == id,
-        orElse: () => throw StateError('Venta $id no existe'),
-      );
+    (s) => s['id'] == id,
+    orElse: () => throw StateError('Venta $id no existe'),
+  );
 
   Map<String, dynamic> _findLane(int id) => _lanes.firstWhere(
-        (l) => l['id'] == id,
-        orElse: () => throw StateError('Carril $id no existe'),
-      );
+    (l) => l['id'] == id,
+    orElse: () => throw StateError('Carril $id no existe'),
+  );
 
   double _sum(Iterable<Map<String, dynamic>> sales) =>
       sales.fold(0.0, (total, s) => total + (s['amount'] as num).toDouble());

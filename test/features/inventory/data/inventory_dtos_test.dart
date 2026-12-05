@@ -4,14 +4,14 @@ import 'package:pey_app/features/inventory/data/dtos/restock_request_dto.dart';
 import 'package:pey_app/features/inventory/data/dtos/update_lane_request_dto.dart';
 
 LaneResponseDto _lane(int stock) => LaneResponseDto.fromJson({
-      'id': 2,
-      'number': 2,
-      'productName': 'Papas',
-      'price': 20,
-      'stock': stock,
-      'capacity': 10,
-      'lowStockThreshold': 2,
-    });
+  'id': 2,
+  'number': 2,
+  'productName': 'Papas',
+  'price': 20,
+  'stock': stock,
+  'capacity': 10,
+  'lowStockThreshold': 2,
+});
 
 void main() {
   test('LaneEntity.isLow con stock 2 y umbral 2 es true; con 0 es false e isEmpty true', () {
@@ -28,9 +28,9 @@ void main() {
   });
 
   test('UpdateLaneRequestDto.toJson == {"productName": "Gomitas", "price": 15.0}', () {
-    expect(
-      const UpdateLaneRequestDto(productName: 'Gomitas', price: 15.0).toJson(),
-      {'productName': 'Gomitas', 'price': 15.0},
-    );
+    expect(const UpdateLaneRequestDto(productName: 'Gomitas', price: 15.0).toJson(), {
+      'productName': 'Gomitas',
+      'price': 15.0,
+    });
   });
 }

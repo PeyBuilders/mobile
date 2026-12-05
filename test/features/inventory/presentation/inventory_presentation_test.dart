@@ -12,14 +12,14 @@ import 'package:pey_app/features/inventory/presentation/pages/inventory_page.dar
 import 'package:pey_app/features/inventory/presentation/viewmodels/inventory_view_model.dart';
 
 LaneEntity _lane(int id, int stock, {String name = 'Papas', double price = 20}) => LaneEntity(
-      id: id,
-      number: id,
-      productName: name,
-      price: price,
-      stock: stock,
-      capacity: 10,
-      lowStockThreshold: 2,
-    );
+  id: id,
+  number: id,
+  productName: name,
+  price: price,
+  stock: stock,
+  capacity: 10,
+  lowStockThreshold: 2,
+);
 
 class _FakeInventoryRepository implements InventoryRepository {
   _FakeInventoryRepository(this.lanes, {this.failSave = false});
@@ -37,15 +37,18 @@ class _FakeInventoryRepository implements InventoryRepository {
   }
 
   @override
-  Future<LaneEntity> updateLane(int laneId, {required String productName, required double price}) async =>
-      _lane(laneId, 5, name: productName, price: price);
+  Future<LaneEntity> updateLane(
+    int laneId, {
+    required String productName,
+    required double price,
+  }) async => _lane(laneId, 5, name: productName, price: price);
 }
 
 InventoryViewModel _vm(_FakeInventoryRepository repo) => InventoryViewModel(
-      getLanes: GetLanesUseCase(repo),
-      restockLane: RestockLaneUseCase(repo),
-      updateLane: UpdateLaneUseCase(repo),
-    );
+  getLanes: GetLanesUseCase(repo),
+  restockLane: RestockLaneUseCase(repo),
+  updateLane: UpdateLaneUseCase(repo),
+);
 
 void main() {
   setUpAll(() => initializeDateFormatting('es_MX'));
@@ -84,10 +87,12 @@ void main() {
   testWidgets('carril vacío muestra "Vacío: la venta está bloqueada"', (tester) async {
     final vm = _vm(_FakeInventoryRepository([_lane(1, 0), _lane(2, 2)]));
     await vm.refresh();
-    await tester.pumpWidget(ChangeNotifierProvider.value(
-      value: vm,
-      child: const MaterialApp(home: Scaffold(body: InventoryPage())),
-    ));
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: vm,
+        child: const MaterialApp(home: Scaffold(body: InventoryPage())),
+      ),
+    );
 
     expect(find.text('Vacío: la venta está bloqueada'), findsOneWidget);
     expect(find.text('Quedan pocas piezas'), findsOneWidget);
@@ -96,10 +101,12 @@ void main() {
   testWidgets('recargar desde el diálogo guarda la capacidad propuesta', (tester) async {
     final vm = _vm(_FakeInventoryRepository([_lane(2, 2)]));
     await vm.refresh();
-    await tester.pumpWidget(ChangeNotifierProvider.value(
-      value: vm,
-      child: const MaterialApp(home: Scaffold(body: InventoryPage())),
-    ));
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: vm,
+        child: const MaterialApp(home: Scaffold(body: InventoryPage())),
+      ),
+    );
 
     await tester.tap(find.text('Recargar'));
     await tester.pumpAndSettle();

@@ -43,7 +43,11 @@ class RevenueCard extends StatelessWidget {
             Row(
               children: [
                 ExcludeSemantics(
-                  child: Icon(up ? Icons.trending_up : Icons.trending_down, size: 18, color: deltaColor),
+                  child: Icon(
+                    up ? Icons.trending_up : Icons.trending_down,
+                    size: 18,
+                    color: deltaColor,
+                  ),
                 ),
                 const SizedBox(width: 6),
                 Text(

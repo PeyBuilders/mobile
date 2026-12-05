@@ -16,8 +16,9 @@ class EditLaneDialog extends StatefulWidget {
 class _EditLaneDialogState extends State<EditLaneDialog> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _name = TextEditingController(text: widget.lane.productName);
-  late final TextEditingController _price =
-      TextEditingController(text: widget.lane.price.toStringAsFixed(2));
+  late final TextEditingController _price = TextEditingController(
+    text: widget.lane.price.toStringAsFixed(2),
+  );
 
   @override
   void dispose() {

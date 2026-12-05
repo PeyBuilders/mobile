@@ -34,8 +34,9 @@ Widget _app(DashboardViewModel vm, {void Function(int)? onOpenSale}) =>
 void main() {
   setUpAll(() => initializeDateFormatting('es_MX'));
 
-  testWidgets('muestra ingresos, ventas y el pago sin entregar antes que el stock bajo',
-      (tester) async {
+  testWidgets('muestra ingresos, ventas y el pago sin entregar antes que el stock bajo', (
+    tester,
+  ) async {
     final vm = await _loadedVm(FakeDashboardRepository());
     await tester.pumpWidget(_app(vm));
 
@@ -67,7 +68,9 @@ void main() {
   });
 
   testWidgets('error sin datos muestra reintentar', (tester) async {
-    final vm = DashboardViewModel(getTodaySummary: GetTodaySummaryUseCase(FakeDashboardRepository(fail: true)));
+    final vm = DashboardViewModel(
+      getTodaySummary: GetTodaySummaryUseCase(FakeDashboardRepository(fail: true)),
+    );
     await vm.refresh();
     await tester.pumpWidget(_app(vm));
 

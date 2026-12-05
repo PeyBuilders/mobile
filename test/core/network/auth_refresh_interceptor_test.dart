@@ -83,14 +83,11 @@ void main() {
   });
 
   test('dos 401 simultáneos hacen un solo refresh', () async {
-    final adapter = _ScriptedAdapter(
-      {
-        '/lanes': [401, 200],
-        '/sales': [401, 200],
-        '/auth/refresh': [200],
-      },
-      refreshDelay: const Duration(milliseconds: 50),
-    );
+    final adapter = _ScriptedAdapter({
+      '/lanes': [401, 200],
+      '/sales': [401, 200],
+      '/auth/refresh': [200],
+    }, refreshDelay: const Duration(milliseconds: 50));
     final dio = _dio(adapter, () {});
 
     final results = await Future.wait([dio.get('/lanes'), dio.get('/sales')]);
@@ -121,7 +118,10 @@ void main() {
     final dio = _dio(adapter, () => expired++);
 
     await expectLater(
-      dio.get('/auth/me', options: Options(extra: {AuthRefreshInterceptor.skipSessionExpiredKey: true})),
+      dio.get(
+        '/auth/me',
+        options: Options(extra: {AuthRefreshInterceptor.skipSessionExpiredKey: true}),
+      ),
       throwsA(isA<DioException>()),
     );
     expect(adapter.calls['/auth/refresh'], 1);

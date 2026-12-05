@@ -9,10 +9,7 @@ class AppConfig {
   );
 
   /// `--dart-define=USE_FAKE_DATA=false` para usar el API real.
-  static const bool useFakeData = bool.fromEnvironment(
-    'USE_FAKE_DATA',
-    defaultValue: true,
-  );
+  static const bool useFakeData = bool.fromEnvironment('USE_FAKE_DATA', defaultValue: true);
 
   static const Duration pollInterval = Duration(seconds: 5);
 }

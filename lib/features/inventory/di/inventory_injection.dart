@@ -9,6 +9,7 @@ import '../domain/repositories/inventory_repository.dart';
 import '../domain/usecases/get_lanes_usecase.dart';
 import '../domain/usecases/restock_lane_usecase.dart';
 import '../domain/usecases/update_lane_usecase.dart';
+import '../presentation/viewmodels/inventory_view_model.dart';
 
 void setupInventoryDependencies(GetIt sl) {
   sl.registerLazySingleton<InventoryRemoteDatasource>(
@@ -20,4 +21,5 @@ void setupInventoryDependencies(GetIt sl) {
   sl.registerLazySingleton(() => GetLanesUseCase(sl()));
   sl.registerLazySingleton(() => RestockLaneUseCase(sl()));
   sl.registerLazySingleton(() => UpdateLaneUseCase(sl()));
+  sl.registerFactory(() => InventoryViewModel(getLanes: sl(), restockLane: sl(), updateLane: sl()));
 }

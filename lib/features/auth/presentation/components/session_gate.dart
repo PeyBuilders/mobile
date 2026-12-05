@@ -23,9 +23,7 @@ class _SessionGateState extends State<SessionGate> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: Center(
-        child: CircularProgressIndicator(semanticsLabel: 'Validando sesión'),
-      ),
+      body: Center(child: CircularProgressIndicator(semanticsLabel: 'Validando sesión')),
     );
   }
 }

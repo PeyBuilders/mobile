@@ -14,11 +14,9 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => sl<AuthViewModel>()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => sl<AuthViewModel>())],
       child: MaterialApp(
-        title: 'Pey App',
+        title: 'Panel de la máquina',
         navigatorKey: NavigationService.navigatorKey,
         theme: AppTheme.light,
         locale: DevicePreview.locale(context),

@@ -21,7 +21,11 @@ class SaleDetailPage extends StatelessWidget {
     final ok = await vm.resolve();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(ok ? 'Venta marcada como atendida' : (vm.errorMessage ?? 'No se pudo guardar'))),
+      SnackBar(
+        content: Text(
+          ok ? 'Venta marcada como atendida' : (vm.errorMessage ?? 'No se pudo guardar'),
+        ),
+      ),
     );
   }
 
@@ -33,7 +37,10 @@ class SaleDetailPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(sale == null ? 'Venta' : 'Venta #${sale.id}')),
       body: switch (vm.status) {
-        LoadStatus.error => AppErrorView(message: vm.errorMessage ?? 'Sin conexión', onRetry: vm.retry),
+        LoadStatus.error => AppErrorView(
+          message: vm.errorMessage ?? 'Sin conexión',
+          onRetry: vm.retry,
+        ),
         LoadStatus.loaded when sale != null => _content(context, vm, sale),
         _ => const AppLoadingView(label: 'Cargando venta'),
       },
@@ -54,7 +61,10 @@ class SaleDetailPage extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text(sale.productName, style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+                      child: Text(
+                        sale.productName,
+                        style: text.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                      ),
                     ),
                     SaleStatusChip(sale: sale),
                   ],

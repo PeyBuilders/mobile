@@ -10,10 +10,5 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('es_MX');
   await setupDependencies();
-  runApp(
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (_) => const App(),
-    ),
-  );
+  runApp(DevicePreview(enabled: !kReleaseMode, builder: (_) => const App()));
 }

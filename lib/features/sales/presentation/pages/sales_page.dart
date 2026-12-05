@@ -42,7 +42,10 @@ class SalesPage extends StatelessWidget {
         child: Text(
           '${sales.length == 1 ? '1 venta registrada' : '${sales.length} ventas registradas'}'
           ' · ${Formatters.money(total)}',
-          style: text.bodyMedium?.copyWith(color: AppColors.inkMuted, fontFeatures: AppTheme.tabularFigures),
+          style: text.bodyMedium?.copyWith(
+            color: AppColors.inkMuted,
+            fontFeatures: AppTheme.tabularFigures,
+          ),
         ),
       ),
     ];
@@ -53,7 +56,10 @@ class SalesPage extends StatelessWidget {
           ? ListView(
               children: [
                 ...header,
-                const AppEmptyView(icon: Icons.receipt_long_outlined, message: 'Aún no hay ventas hoy'),
+                const AppEmptyView(
+                  icon: Icons.receipt_long_outlined,
+                  message: 'Aún no hay ventas hoy',
+                ),
               ],
             )
           : ListView.separated(
@@ -62,9 +68,15 @@ class SalesPage extends StatelessWidget {
               separatorBuilder: (_, index) =>
                   index == 0 ? const SizedBox.shrink() : const Divider(indent: 16, endIndent: 16),
               itemBuilder: (_, index) {
-                if (index == 0) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: header);
+                if (index == 0) {
+                  return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: header);
+                }
                 final sale = sales[index - 1];
-                return SaleCard(key: ValueKey(sale.id), sale: sale, onTap: () => onOpenSale(sale.id));
+                return SaleCard(
+                  key: ValueKey(sale.id),
+                  sale: sale,
+                  onTap: () => onOpenSale(sale.id),
+                );
               },
             ),
     );

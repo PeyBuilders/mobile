@@ -16,8 +16,9 @@ class RestockDialog extends StatefulWidget {
 
 class _RestockDialogState extends State<RestockDialog> {
   final _formKey = GlobalKey<FormState>();
-  late final TextEditingController _controller =
-      TextEditingController(text: '${widget.lane.capacity}');
+  late final TextEditingController _controller = TextEditingController(
+    text: '${widget.lane.capacity}',
+  );
 
   @override
   void dispose() {

@@ -31,19 +31,18 @@ class _FakeAuthRepository implements AuthRepository {
     required String name,
     required String email,
     required String password,
-  }) async =>
-      _user;
+  }) async => _user;
 
   @override
   Future<void> logout() async => logoutCalls++;
 }
 
 AuthViewModel _vm(_FakeAuthRepository repo) => AuthViewModel(
-      loginUseCase: LoginUseCase(repo),
-      registerUseCase: RegisterUseCase(repo),
-      getCurrentUserUseCase: GetCurrentUserUseCase(repo),
-      logoutUseCase: LogoutUseCase(repo),
-    );
+  loginUseCase: LoginUseCase(repo),
+  registerUseCase: RegisterUseCase(repo),
+  getCurrentUserUseCase: GetCurrentUserUseCase(repo),
+  logoutUseCase: LogoutUseCase(repo),
+);
 
 void main() {
   test('checkSession con usuario → authenticated', () async {

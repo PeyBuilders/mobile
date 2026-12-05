@@ -6,9 +6,9 @@ import 'package:pey_app/features/dashboard/presentation/viewmodels/dashboard_vie
 import 'dashboard_test_helpers.dart';
 
 DashboardViewModel _vm(FakeDashboardRepository repo) => DashboardViewModel(
-      getTodaySummary: GetTodaySummaryUseCase(repo),
-      clock: () => DateTime(2026, 12, 8, 13, 4),
-    );
+  getTodaySummary: GetTodaySummaryUseCase(repo),
+  clock: () => DateTime(2026, 12, 8, 13, 4),
+);
 
 void main() {
   test('primera carga: initial → loading → loaded', () async {

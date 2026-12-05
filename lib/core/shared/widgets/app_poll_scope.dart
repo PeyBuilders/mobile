@@ -39,7 +39,10 @@ class _AppPollScopeState extends State<AppPollScope> {
   @override
   void didUpdateWidget(AppPollScope oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.active != widget.active) _sync();
+    if (oldWidget.active != widget.active) {
+      // Arrancar la consulta notifica a los oyentes: nunca durante el build.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _sync());
+    }
   }
 
   void _setForeground(bool value) {

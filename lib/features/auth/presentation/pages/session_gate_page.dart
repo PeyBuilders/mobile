@@ -12,9 +12,9 @@ class SessionGatePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SessionGate(
-      onResolved: (authenticated) => Navigator.of(context).pushReplacementNamed(
-        authenticated ? AppRouter.home : AppRouter.login,
-      ),
+      onResolved: (authenticated) =>
+          Navigator.of(context)
+              .pushReplacementNamed(authenticated ? AppRouter.home : AppRouter.login),
       check: () async {
         final vm = context.read<AuthViewModel>();
         await vm.checkSession();

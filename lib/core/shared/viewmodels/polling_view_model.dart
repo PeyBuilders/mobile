@@ -9,7 +9,7 @@ import 'load_status.dart';
 /// Un fallo con datos previos conserva los datos y marca [isStale].
 abstract class PollingViewModel<T> extends ChangeNotifier {
   PollingViewModel({Duration? interval, DateTime Function()? clock})
-      : _clock = clock ?? DateTime.now {
+    : _clock = clock ?? DateTime.now {
     _poller = Poller(interval: interval ?? AppConfig.pollInterval, action: refresh);
   }
 

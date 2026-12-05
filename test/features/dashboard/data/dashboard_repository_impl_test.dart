@@ -9,8 +9,8 @@ import 'package:pey_app/features/dashboard/domain/entities/alert_type.dart';
 void main() {
   test('el resumen del simulador llega como entidad con alertas', () async {
     final store = FakeMachineStore(random: Random(1), saleProbability: 0);
-    final summary =
-        await DashboardRepositoryImpl(DashboardFakeDatasourceImpl(store)).getTodaySummary();
+    final summary = await DashboardRepositoryImpl(DashboardFakeDatasourceImpl(store))
+        .getTodaySummary();
 
     expect(summary.alerts.map((a) => a.type), contains(AlertType.paidNotDelivered));
     expect(summary.machine.online, isTrue);

@@ -11,9 +11,9 @@ class InventoryViewModel extends PollingViewModel<List<LaneEntity>> {
     required UpdateLaneUseCase updateLane,
     super.interval,
     super.clock,
-  })  : _getLanes = getLanes,
-        _restockLane = restockLane,
-        _updateLane = updateLane;
+  }) : _getLanes = getLanes,
+       _restockLane = restockLane,
+       _updateLane = updateLane;
 
   final GetLanesUseCase _getLanes;
   final RestockLaneUseCase _restockLane;

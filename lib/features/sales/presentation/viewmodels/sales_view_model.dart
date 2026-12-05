@@ -8,8 +8,8 @@ class SalesViewModel extends PollingViewModel<List<SaleEntity>> {
     DateTime Function()? today,
     super.interval,
     super.clock,
-  })  : _getSales = getSales,
-        _today = today ?? DateTime.now;
+  }) : _getSales = getSales,
+       _today = today ?? DateTime.now;
 
   final GetSalesUseCase _getSales;
   final DateTime Function() _today;

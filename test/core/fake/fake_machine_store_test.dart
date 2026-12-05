@@ -5,11 +5,8 @@ import 'package:pey_app/core/fake/fake_machine_store.dart';
 
 final _now = DateTime(2026, 12, 8, 13, 0);
 
-FakeMachineStore _store({double saleProbability = 0}) => FakeMachineStore(
-      random: Random(1),
-      now: () => _now,
-      saleProbability: saleProbability,
-    );
+FakeMachineStore _store({double saleProbability = 0}) =>
+    FakeMachineStore(random: Random(1), now: () => _now, saleProbability: saleProbability);
 
 List<Map<String, dynamic>> _alerts(Map<String, dynamic> summary) =>
     (summary['alerts'] as List).cast<Map<String, dynamic>>();
@@ -18,10 +15,7 @@ void main() {
   test('estado inicial tiene alerta LOW_STOCK del carril 2 y una PAID_NOT_DELIVERED', () {
     final alerts = _alerts(_store().todaySummary());
 
-    expect(
-      alerts.where((a) => a['type'] == 'LOW_STOCK').map((a) => a['laneId']),
-      [2],
-    );
+    expect(alerts.where((a) => a['type'] == 'LOW_STOCK').map((a) => a['laneId']), [2]);
     expect(alerts.where((a) => a['type'] == 'PAID_NOT_DELIVERED'), hasLength(1));
   });
 
@@ -33,10 +27,7 @@ void main() {
     final sale = store.resolveSale(alert['saleId'] as int);
 
     expect(sale['resolvedAt'], isNotNull);
-    expect(
-      _alerts(store.todaySummary()).where((a) => a['type'] == 'PAID_NOT_DELIVERED'),
-      isEmpty,
-    );
+    expect(_alerts(store.todaySummary()).where((a) => a['type'] == 'PAID_NOT_DELIVERED'), isEmpty);
   });
 
   test('restock fuera de 0..capacity lanza ArgumentError', () {

@@ -18,10 +18,10 @@ class AuthViewModel extends ChangeNotifier {
     required RegisterUseCase registerUseCase,
     required GetCurrentUserUseCase getCurrentUserUseCase,
     required LogoutUseCase logoutUseCase,
-  })  : _loginUseCase = loginUseCase,
-        _registerUseCase = registerUseCase,
-        _getCurrentUserUseCase = getCurrentUserUseCase,
-        _logoutUseCase = logoutUseCase;
+  }) : _loginUseCase = loginUseCase,
+       _registerUseCase = registerUseCase,
+       _getCurrentUserUseCase = getCurrentUserUseCase,
+       _logoutUseCase = logoutUseCase;
 
   AuthStatus _status = AuthStatus.idle;
   UserEntity? _user;

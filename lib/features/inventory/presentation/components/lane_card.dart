@@ -19,8 +19,8 @@ class LaneCard extends StatelessWidget {
     final barColor = lane.isEmpty
         ? AppColors.danger
         : lane.isLow
-            ? AppColors.warning
-            : AppColors.success;
+        ? AppColors.warning
+        : AppColors.success;
 
     return Card(
       child: Padding(
@@ -35,9 +35,15 @@ class LaneCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Carril ${lane.number}', style: text.labelLarge?.copyWith(color: AppColors.inkMuted)),
+                      Text(
+                        'Carril ${lane.number}',
+                        style: text.labelLarge?.copyWith(color: AppColors.inkMuted),
+                      ),
                       const SizedBox(height: 2),
-                      Text(lane.productName, style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                      Text(
+                        lane.productName,
+                        style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
                     ],
                   ),
                 ),

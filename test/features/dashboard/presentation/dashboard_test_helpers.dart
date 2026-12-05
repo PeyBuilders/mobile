@@ -8,27 +8,27 @@ import 'package:pey_app/features/sales/domain/entities/sale_entity.dart';
 import 'package:pey_app/features/sales/domain/entities/sale_status.dart';
 
 DashboardSummaryEntity sampleSummary() => DashboardSummaryEntity(
-      date: DateTime(2026, 12, 8),
-      revenue: 345,
-      salesCount: 23,
-      yesterdayRevenue: 270,
-      yesterdaySalesCount: 18,
-      machine: MachineStatusEntity(online: true, lastSeenAt: DateTime(2026, 12, 8, 13, 4)),
-      alerts: const [
-        AlertEntity(type: AlertType.lowStock, laneId: 2, message: 'Carril 2: quedan 2'),
-        AlertEntity(type: AlertType.paidNotDelivered, saleId: 81, message: 'Pago de \$20 sin entregar'),
-      ],
-      recentSales: [
-        SaleEntity(
-          id: 81,
-          laneId: 2,
-          productName: 'Papas',
-          amount: 20,
-          status: SaleStatus.failed,
-          createdAt: DateTime(2026, 12, 8, 13, 1),
-        ),
-      ],
-    );
+  date: DateTime(2026, 12, 8),
+  revenue: 345,
+  salesCount: 23,
+  yesterdayRevenue: 270,
+  yesterdaySalesCount: 18,
+  machine: MachineStatusEntity(online: true, lastSeenAt: DateTime(2026, 12, 8, 13, 4)),
+  alerts: const [
+    AlertEntity(type: AlertType.lowStock, laneId: 2, message: 'Carril 2: quedan 2'),
+    AlertEntity(type: AlertType.paidNotDelivered, saleId: 81, message: 'Pago de \$20 sin entregar'),
+  ],
+  recentSales: [
+    SaleEntity(
+      id: 81,
+      laneId: 2,
+      productName: 'Papas',
+      amount: 20,
+      status: SaleStatus.failed,
+      createdAt: DateTime(2026, 12, 8, 13, 1),
+    ),
+  ],
+);
 
 class FakeDashboardRepository implements DashboardRepository {
   FakeDashboardRepository({this.fail = false});

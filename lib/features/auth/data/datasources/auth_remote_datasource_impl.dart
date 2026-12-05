@@ -12,19 +12,14 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
   AuthRemoteDatasourceImpl(this._dio);
 
   @override
-  Future<UserResponseDto> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<UserResponseDto> login({required String email, required String password}) async {
     try {
       final dto = LoginRequestDto(email: email, password: password);
       final response = await _dio.post('/auth/login', data: dto.toJson());
       return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw AuthFailure(
-        e.response?.data?['message'] as String? ??
-            e.message ??
-            'Error al iniciar sesión',
+        e.response?.data?['message'] as String? ?? e.message ?? 'Error al iniciar sesión',
       );
     }
   }
@@ -41,9 +36,7 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
       return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
     } on DioException catch (e) {
       throw AuthFailure(
-        e.response?.data?['message'] as String? ??
-            e.message ??
-            'Error al registrarse',
+        e.response?.data?['message'] as String? ?? e.message ?? 'Error al registrarse',
       );
     }
   }

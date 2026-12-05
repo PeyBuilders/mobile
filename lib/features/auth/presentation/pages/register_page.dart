@@ -9,10 +9,7 @@ class RegisterPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Crear cuenta')),
-      body: const Padding(
-        padding: EdgeInsets.all(24),
-        child: RegisterForm(),
-      ),
+      body: const Padding(padding: EdgeInsets.all(24), child: RegisterForm()),
     );
   }
 }

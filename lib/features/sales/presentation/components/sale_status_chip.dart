@@ -10,16 +10,19 @@ class SaleStatusChip extends StatelessWidget {
   final SaleEntity sale;
 
   (String, Color, Color) get _style => switch (sale.status) {
-        SaleStatus.delivered => ('Entregada', AppColors.success, AppColors.successContainer),
-        SaleStatus.paid => ('Pagada', AppColors.ink, AppColors.neutralContainer),
-        SaleStatus.failed when sale.needsAttention =>
-          ('Pagada sin entregar', AppColors.danger, AppColors.dangerContainer),
-        SaleStatus.failed => ('Atendida', AppColors.inkMuted, AppColors.neutralContainer),
-        SaleStatus.expired => ('Vencida', AppColors.inkMuted, AppColors.neutralContainer),
-        SaleStatus.created || SaleStatus.qrShown =>
-          ('En proceso', AppColors.warning, AppColors.warningContainer),
-        SaleStatus.unknown => ('Desconocido', AppColors.inkMuted, AppColors.neutralContainer),
-      };
+    SaleStatus.delivered => ('Entregada', AppColors.success, AppColors.successContainer),
+    SaleStatus.paid => ('Pagada', AppColors.ink, AppColors.neutralContainer),
+    SaleStatus.failed when sale.needsAttention => (
+      'Pagada sin entregar',
+      AppColors.danger,
+      AppColors.dangerContainer,
+    ),
+    SaleStatus.failed => ('Atendida', AppColors.inkMuted, AppColors.neutralContainer),
+    SaleStatus.expired => ('Vencida', AppColors.inkMuted, AppColors.neutralContainer),
+    SaleStatus.created ||
+    SaleStatus.qrShown => ('En proceso', AppColors.warning, AppColors.warningContainer),
+    SaleStatus.unknown => ('Desconocido', AppColors.inkMuted, AppColors.neutralContainer),
+  };
 
   @override
   Widget build(BuildContext context) {

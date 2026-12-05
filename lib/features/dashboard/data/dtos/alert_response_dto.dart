@@ -10,11 +10,11 @@ class AlertResponseDto {
   const AlertResponseDto({required this.type, required this.message, this.laneId, this.saleId});
 
   factory AlertResponseDto.fromJson(Map<String, dynamic> json) => AlertResponseDto(
-        type: json['type'] as String,
-        message: json['message'] as String? ?? '',
-        laneId: json['laneId'] as int?,
-        saleId: json['saleId'] as int?,
-      );
+    type: json['type'] as String,
+    message: json['message'] as String? ?? '',
+    laneId: json['laneId'] as int?,
+    saleId: json['saleId'] as int?,
+  );
 
   static const Map<String, AlertType> _types = {
     'LOW_STOCK': AlertType.lowStock,
@@ -24,9 +24,9 @@ class AlertResponseDto {
   };
 
   AlertEntity toEntity() => AlertEntity(
-        type: _types[type] ?? AlertType.unknown,
-        message: message,
-        laneId: laneId,
-        saleId: saleId,
-      );
+    type: _types[type] ?? AlertType.unknown,
+    message: message,
+    laneId: laneId,
+    saleId: saleId,
+  );
 }

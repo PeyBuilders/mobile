@@ -8,9 +8,9 @@ class MachineStatusResponseDto {
   const MachineStatusResponseDto({required this.online, this.lastSeenAt});
 
   factory MachineStatusResponseDto.fromJson(Map<String, dynamic> json) => MachineStatusResponseDto(
-        online: json['online'] as bool? ?? false,
-        lastSeenAt: JsonReader.toLocalDateOrNull(json['lastSeenAt']),
-      );
+    online: json['online'] as bool? ?? false,
+    lastSeenAt: JsonReader.toLocalDateOrNull(json['lastSeenAt']),
+  );
 
   MachineStatusEntity toEntity() => MachineStatusEntity(online: online, lastSeenAt: lastSeenAt);
 }

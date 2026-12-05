@@ -26,7 +26,10 @@ class SaleCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(sale.productName, style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                  Text(
+                    sale.productName,
+                    style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
                   const SizedBox(height: 2),
                   Text(
                     'Carril ${sale.laneId} · ${Formatters.time(sale.createdAt)}',

@@ -18,7 +18,10 @@ class InventoryPage extends StatelessWidget {
 
   Future<void> _restock(BuildContext context, LaneEntity lane) async {
     final vm = context.read<InventoryViewModel>();
-    final stock = await showDialog<int>(context: context, builder: (_) => RestockDialog(lane: lane));
+    final stock = await showDialog<int>(
+      context: context,
+      builder: (_) => RestockDialog(lane: lane),
+    );
     if (stock == null) return;
     final ok = await vm.restock(lane.id, stock);
     if (context.mounted) {
@@ -66,7 +69,10 @@ class InventoryPage extends StatelessWidget {
             const SizedBox(height: 12),
           ],
           if (lanes.isEmpty)
-            const AppEmptyView(icon: Icons.inventory_2_outlined, message: 'La máquina no tiene carriles registrados'),
+            const AppEmptyView(
+              icon: Icons.inventory_2_outlined,
+              message: 'La máquina no tiene carriles registrados',
+            ),
           for (final lane in lanes) ...[
             LaneCard(
               key: ValueKey(lane.id),

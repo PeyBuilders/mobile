@@ -5,13 +5,13 @@ import 'package:pey_app/features/sales/data/repositories/sales_repository_impl.d
 import 'package:pey_app/features/sales/domain/entities/sale_status.dart';
 
 SaleResponseDto _dto(int id, String status) => SaleResponseDto.fromJson({
-      'id': id,
-      'laneId': 1,
-      'productName': 'Gomitas',
-      'amount': 15,
-      'status': status,
-      'createdAt': '2026-12-08T13:00:00Z',
-    });
+  'id': id,
+  'laneId': 1,
+  'productName': 'Gomitas',
+  'amount': 15,
+  'status': status,
+  'createdAt': '2026-12-08T13:00:00Z',
+});
 
 class _FakeDatasource implements SalesRemoteDatasource {
   DateTime? requestedDate;

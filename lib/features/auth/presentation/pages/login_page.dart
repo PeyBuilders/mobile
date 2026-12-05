@@ -9,10 +9,7 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Iniciar sesión')),
-      body: const Padding(
-        padding: EdgeInsets.all(24),
-        child: LoginForm(),
-      ),
+      body: const Padding(padding: EdgeInsets.all(24), child: LoginForm()),
     );
   }
 }

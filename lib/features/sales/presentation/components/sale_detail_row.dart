@@ -15,7 +15,9 @@ class SaleDetailRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: text.bodyMedium?.copyWith(color: AppColors.inkMuted))),
+          Expanded(
+            child: Text(label, style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
+          ),
           Flexible(
             child: Text(
               value,

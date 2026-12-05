@@ -23,7 +23,11 @@ class _FakeAuthRepository implements AuthRepository {
   @override
   Future<UserEntity> login({required String email, required String password}) async => _user;
   @override
-  Future<UserEntity> register({required String name, required String email, required String password}) async => _user;
+  Future<UserEntity> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async => _user;
   @override
   Future<void> logout() async {}
 }
@@ -39,15 +43,15 @@ AuthViewModel _vm(UserEntity? current) {
 }
 
 Widget _app(Widget home, AuthViewModel vm) => ChangeNotifierProvider.value(
-      value: vm,
-      child: MaterialApp(
-        home: home,
-        routes: {
-          AppRouter.home: (_) => const Text('HOME'),
-          AppRouter.login: (_) => const Text('LOGIN'),
-        },
-      ),
-    );
+  value: vm,
+  child: MaterialApp(
+    home: home,
+    routes: {
+      AppRouter.home: (_) => const Text('HOME'),
+      AppRouter.login: (_) => const Text('LOGIN'),
+    },
+  ),
+);
 
 void main() {
   testWidgets('con sesión válida va a Hoy', (tester) async {

@@ -11,12 +11,24 @@ class AlertCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   (IconData, Color, Color) get _style => switch (alert.type) {
-        AlertType.paidNotDelivered => (Icons.error_outline, AppColors.danger, AppColors.dangerContainer),
-        AlertType.outOfStock => (Icons.remove_shopping_cart_outlined, AppColors.danger, AppColors.dangerContainer),
-        AlertType.machineOffline => (Icons.wifi_off, AppColors.danger, AppColors.dangerContainer),
-        AlertType.lowStock => (Icons.inventory_2_outlined, AppColors.warning, AppColors.warningContainer),
-        AlertType.unknown => (Icons.info_outline, AppColors.inkMuted, AppColors.neutralContainer),
-      };
+    AlertType.paidNotDelivered => (
+      Icons.error_outline,
+      AppColors.danger,
+      AppColors.dangerContainer,
+    ),
+    AlertType.outOfStock => (
+      Icons.remove_shopping_cart_outlined,
+      AppColors.danger,
+      AppColors.dangerContainer,
+    ),
+    AlertType.machineOffline => (Icons.wifi_off, AppColors.danger, AppColors.dangerContainer),
+    AlertType.lowStock => (
+      Icons.inventory_2_outlined,
+      AppColors.warning,
+      AppColors.warningContainer,
+    ),
+    AlertType.unknown => (Icons.info_outline, AppColors.inkMuted, AppColors.neutralContainer),
+  };
 
   @override
   Widget build(BuildContext context) {

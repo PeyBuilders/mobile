@@ -44,13 +44,13 @@ class DashboardSummaryResponseDto {
       );
 
   DashboardSummaryEntity toEntity() => DashboardSummaryEntity(
-        date: date,
-        revenue: revenue,
-        salesCount: salesCount,
-        yesterdayRevenue: yesterdayRevenue,
-        yesterdaySalesCount: yesterdaySalesCount,
-        machine: machine.toEntity(),
-        alerts: alerts.map((a) => a.toEntity()).toList(),
-        recentSales: recentSales.map((s) => s.toEntity()).toList(),
-      );
+    date: date,
+    revenue: revenue,
+    salesCount: salesCount,
+    yesterdayRevenue: yesterdayRevenue,
+    yesterdaySalesCount: yesterdaySalesCount,
+    machine: machine.toEntity(),
+    alerts: alerts.map((a) => a.toEntity()).toList(),
+    recentSales: recentSales.map((s) => s.toEntity()).toList(),
+  );
 }

@@ -29,7 +29,10 @@ class RecentSalesCard extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text('Últimas ventas', style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  child: Text(
+                    'Últimas ventas',
+                    style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
                 ),
                 TextButton(onPressed: onOpenSales, child: const Text('Ver todas')),
               ],
@@ -38,7 +41,10 @@ class RecentSalesCard extends StatelessWidget {
           if (sales.isEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-              child: Text('Aún no hay ventas hoy', style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
+              child: Text(
+                'Aún no hay ventas hoy',
+                style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+              ),
             )
           else
             for (final (index, sale) in sales.indexed) ...[
