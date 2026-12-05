@@ -31,7 +31,7 @@ class SaleDetailRow extends StatelessWidget {
           Expanded(
             child: Text(label, style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
           ),
-          Flexible(
+          Expanded(
             child: copyLabel == null
                 ? Text(value, textAlign: TextAlign.end, style: valueStyle)
                 : SelectableText(value, textAlign: TextAlign.end, style: valueStyle),
