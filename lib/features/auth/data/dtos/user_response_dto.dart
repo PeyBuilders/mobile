@@ -12,7 +12,7 @@ class UserResponseDto {
   });
 
   factory UserResponseDto.fromJson(Map<String, dynamic> json) => UserResponseDto(
-        id: json['id'] as String,
+        id: json['id'].toString(),
         email: json['email'] as String,
         name: json['name'] as String,
       );
