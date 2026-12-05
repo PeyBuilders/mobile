@@ -1,0 +1,11 @@
+import '../dtos/user_response_dto.dart';
+
+abstract class AuthRemoteDatasource {
+  Future<UserResponseDto> login({required String email, required String password});
+  Future<UserResponseDto> register({
+    required String name,
+    required String email,
+    required String password,
+  });
+  Future<void> logout();
+}
