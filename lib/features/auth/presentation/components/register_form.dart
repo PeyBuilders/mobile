@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/router/app_router.dart';
+
 import 'package:pey_app/core/shared/widgets/app_button.dart';
 import 'package:pey_app/core/shared/widgets/app_text_field.dart';
 import 'package:pey_app/core/utils/validators.dart';
+
 import '../viewmodels/auth_status.dart';
 import '../viewmodels/auth_view_model.dart';
 
@@ -31,10 +34,14 @@ class _RegisterFormState extends State<RegisterForm> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     await context.read<AuthViewModel>().register(
-          name: _nameController.text.trim(),
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+    if (context.read<AuthViewModel>().isAuthenticated) {
+      Navigator.of(context).pushNamedAndRemoveUntil(AppRouter.home, (_) => false);
+    }
   }
 
   @override
@@ -46,11 +53,7 @@ class _RegisterFormState extends State<RegisterForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          AppTextField(
-            controller: _nameController,
-            label: 'Nombre',
-            validator: Validators.name,
-          ),
+          AppTextField(controller: _nameController, label: 'Nombre', validator: Validators.name),
           const SizedBox(height: 16),
           AppTextField(
             controller: _emailController,

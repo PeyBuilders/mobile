@@ -1,14 +1,14 @@
 import 'package:dio/dio.dart';
 
+import '../config/app_config.dart';
+
 class DioClient {
   DioClient._();
-
-  static const String _baseUrl = 'https://your-api.com/api';
 
   static Dio get instance {
     final dio = Dio(
       BaseOptions(
-        baseUrl: _baseUrl,
+        baseUrl: AppConfig.apiUrl,
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
         headers: {'Content-Type': 'application/json'},
