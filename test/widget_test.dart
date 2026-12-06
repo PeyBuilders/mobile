@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 
 import 'package:pey_app/features/auth/domain/entities/user_entity.dart';
 import 'package:pey_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:pey_app/features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'package:pey_app/features/auth/domain/usecases/login_usecase.dart';
+import 'package:pey_app/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:pey_app/features/auth/domain/usecases/register_usecase.dart';
 import 'package:pey_app/features/auth/presentation/pages/login_page.dart';
 import 'package:pey_app/features/auth/presentation/viewmodels/auth_view_model.dart';
@@ -25,6 +27,9 @@ class _FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<UserEntity?> getCurrentUser() async => null;
+
+  @override
   Future<void> logout() async {}
 }
 
@@ -33,6 +38,8 @@ AuthViewModel _buildViewModel() {
   return AuthViewModel(
     loginUseCase: LoginUseCase(repo),
     registerUseCase: RegisterUseCase(repo),
+    getCurrentUserUseCase: GetCurrentUserUseCase(repo),
+    logoutUseCase: LogoutUseCase(repo),
   );
 }
 

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'core/di/injection_container.dart';
 import 'core/router/app_router.dart';
+import 'core/router/navigation_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/viewmodels/auth_view_model.dart';
 
@@ -13,16 +14,15 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => sl<AuthViewModel>()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => sl<AuthViewModel>())],
       child: MaterialApp(
-        title: 'Pey App',
+        title: 'Panel de la máquina',
+        navigatorKey: NavigationService.navigatorKey,
         theme: AppTheme.light,
         locale: DevicePreview.locale(context),
         builder: DevicePreview.appBuilder,
         onGenerateRoute: AppRouter.onGenerateRoute,
-        initialRoute: AppRouter.login,
+        initialRoute: AppRouter.gate,
       ),
     );
   }

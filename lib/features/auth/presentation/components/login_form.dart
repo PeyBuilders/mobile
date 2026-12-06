@@ -5,6 +5,7 @@ import 'package:pey_app/core/router/app_router.dart';
 import 'package:pey_app/core/shared/widgets/app_button.dart';
 import 'package:pey_app/core/shared/widgets/app_text_field.dart';
 import 'package:pey_app/core/utils/validators.dart';
+
 import '../viewmodels/auth_status.dart';
 import '../viewmodels/auth_view_model.dart';
 
@@ -30,9 +31,13 @@ class _LoginFormState extends State<LoginForm> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     await context.read<AuthViewModel>().login(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+    if (context.read<AuthViewModel>().isAuthenticated) {
+      Navigator.of(context).pushNamedAndRemoveUntil(AppRouter.home, (_) => false);
+    }
   }
 
   @override

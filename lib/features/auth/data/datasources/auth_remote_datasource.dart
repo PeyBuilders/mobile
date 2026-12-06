@@ -7,5 +7,8 @@ abstract class AuthRemoteDatasource {
     required String email,
     required String password,
   });
+
+  /// `null` si no hay sesión válida.
+  Future<UserResponseDto?> getCurrentUser();
   Future<void> logout();
 }
