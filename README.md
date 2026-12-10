@@ -1,9 +1,8 @@
 # pey_app — Panel del dueño
 
-App Flutter para el dueño de la máquina expendedora que cobra con CoDi. Muestra las ventas del día, el estado de la máquina, las alertas y el inventario por carril. Se actualiza sola cada 5 segundos.
+App Flutter para el dueño de la máquina expendedora que cobra con CoDi, con vista de solo lectura para el jurado. Muestra ventas del día, detalle de ventas y existencias por carril, y permite administrar máquinas, productos, carriles, recargas, devoluciones, avisos y la cuenta. "Hoy", "Ventas" e "Inventario" se actualizan cada 10 segundos.
 
-Diseño: `docs/superpowers/specs/2026-12-05-panel-dueno-design.md`.
-Reglas de arquitectura: `AGENTS.md`.
+Reglas de arquitectura: `AGENTS.md`. El diseño en `docs/superpowers/` es el inicial; el contrato vigente es el de `api_pey` (su `README.md` y `docs/MOBILE.md`).
 
 ## Requisitos
 
@@ -11,7 +10,7 @@ Reglas de arquitectura: `AGENTS.md`.
 
 ## Correr con datos falsos
 
-No necesita backend. Un simulador vende solo, baja existencias y genera alertas. Puedes entrar con cualquier correo válido.
+No necesita backend: `lib/core/fake/fake_api_adapter.dart` responde con los mismos JSON que el API y va generando ventas. Puedes entrar con cualquier correo válido.
 
 ```bash
 flutter run
@@ -23,7 +22,7 @@ flutter run
 flutter run --dart-define=USE_FAKE_DATA=false --dart-define=API_URL=https://<host-del-api>/api
 ```
 
-`API_URL` incluye el prefijo `/api`.
+`API_URL` incluye el prefijo `/api`. Desde el emulador de Android, el backend local es `http://10.0.2.2:8080/api`. Para probar por `http` usa una compilación de depuración; en release el API debe ir por HTTPS.
 
 ## Demo web para el jurado
 
@@ -33,21 +32,20 @@ flutter build web --dart-define=USE_FAKE_DATA=false --dart-define=API_URL=https:
 
 El contenido de `build/web` se puede publicar en cualquier hosting estático. El jurado entra con el usuario de prueba que cree el equipo.
 
-## Lo que la app necesita del backend (`api_pey`)
+## Mapa
 
-Endpoints, todos con sesión y relativos a `/api`:
+"Hoy" muestra las máquinas en un mapa a pantalla completa (OpenStreetMap teñido de oscuro, sin claves; respeta su política de uso), con el resumen del día en un panel que se desliza. El dueño las ubica en Más → Máquinas → Ubicar en el mapa; `api_pey` guarda las coordenadas.
 
-| Método | Ruta | Uso |
-|---|---|---|
-| GET | `/dashboard/today` | Resumen de hoy, estado de la máquina y alertas |
-| GET | `/sales?date=YYYY-MM-DD` | Ventas del día |
-| GET | `/sales/{id}` | Detalle de una venta |
-| POST | `/sales/{id}/resolve` | Marcar como atendido un pago sin entregar |
-| GET | `/lanes` | Carriles con existencias |
-| PATCH | `/lanes/{id}/stock` | Recargar: `{ "stock": 10 }` |
-| PATCH | `/lanes/{id}` | Editar: `{ "productName": "Gomitas", "price": 15.0 }` |
+## Modo jurado
 
-Los formatos exactos están en el documento de diseño.
+El dueño le da acceso de lectura con `POST /api/machines/{machineId}/viewers` y `{ "email": "..." }` (la app todavía no tiene pantalla para esto). El jurado ve ventas, detalle y existencias, sin botones de edición.
+
+## Pendiente
+
+- Recomendaciones con IA: el backend aún no tiene endpoint.
+- URL pública del backend y usuario de prueba.
+
+## Web
 
 Para la versión web publicada en otro dominio:
 

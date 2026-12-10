@@ -3,18 +3,11 @@ import '../../domain/repositories/sales_repository.dart';
 import '../datasources/sales_remote_datasource.dart';
 
 class SalesRepositoryImpl implements SalesRepository {
-  final SalesRemoteDatasource _datasource;
   SalesRepositoryImpl(this._datasource);
 
-  @override
-  Future<List<SaleEntity>> getSales(DateTime date) async {
-    final dtos = await _datasource.getSales(date);
-    return dtos.map((dto) => dto.toEntity()).toList();
-  }
+  final SalesRemoteDatasource _datasource;
 
   @override
-  Future<SaleEntity> getSale(int id) async => (await _datasource.getSale(id)).toEntity();
-
-  @override
-  Future<SaleEntity> resolveSale(int id) async => (await _datasource.resolveSale(id)).toEntity();
+  Future<List<SaleEntity>> getSales(int machineId, {int limit = 200}) async =>
+      (await _datasource.getSales(machineId, limit: limit)).map((dto) => dto.toEntity()).toList();
 }

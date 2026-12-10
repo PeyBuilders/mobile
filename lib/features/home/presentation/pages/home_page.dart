@@ -6,6 +6,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../auth/presentation/viewmodels/auth_view_model.dart';
 import '../../../dashboard/presentation/viewmodels/dashboard_view_model.dart';
 import '../../../inventory/presentation/viewmodels/inventory_view_model.dart';
+import '../../../machines/presentation/viewmodels/machine_selection_view_model.dart';
 import '../../../sales/presentation/viewmodels/sales_view_model.dart';
 import '../components/home_shell.dart';
 
@@ -20,13 +21,17 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => sl<DashboardViewModel>()),
-        ChangeNotifierProvider(create: (_) => sl<SalesViewModel>()),
-        ChangeNotifierProvider(create: (_) => sl<InventoryViewModel>()),
-      ],
-      child: Builder(builder: (context) => HomeShell(onLogout: () => _logout(context))),
+    return ChangeNotifierProvider(
+      create: (_) => sl<MachineSelectionViewModel>()..refresh(),
+      child: Builder(
+        builder: (context) => HomeShell(
+          onLogout: () => _logout(context),
+          createDashboard: (machine) =>
+              sl<DashboardViewModel>(param1: machine.id, param2: machine.isOwner),
+          createSales: (machineId) => sl<SalesViewModel>(param1: machineId),
+          createInventory: (machineId) => sl<InventoryViewModel>(param1: machineId),
+        ),
+      ),
     );
   }
 }

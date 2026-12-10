@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 
 import '../../../../core/errors/failures.dart';
+import '../../../../core/network/api_call.dart';
 import '../../../../core/network/auth_refresh_interceptor.dart';
 import '../dtos/login_request_dto.dart';
 import '../dtos/register_request_dto.dart';
@@ -15,30 +16,33 @@ class AuthRemoteDatasourceImpl implements AuthRemoteDatasource {
     : _clearSession = clearSession;
 
   @override
-  Future<UserResponseDto> login({required String email, required String password}) async {
-    try {
-      final dto = LoginRequestDto(email: email, password: password);
-      final response = await _dio.post('/auth/login', data: dto.toJson());
-      return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
-    } on DioException catch (e) {
-      throw AuthFailure(_message(e, 'Error al iniciar sesión'));
-    }
-  }
+  Future<UserResponseDto> login({required String email, required String password}) =>
+      apiCall(() async {
+        final dto = LoginRequestDto(email: email, password: password);
+        final response = await _dio.post<dynamic>('/auth/login', data: dto.toJson());
+        return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
+      });
 
   @override
   Future<UserResponseDto> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
-  }) async {
-    try {
-      final dto = RegisterRequestDto(name: name, email: email, password: password);
-      final response = await _dio.post('/auth/register', data: dto.toJson());
-      return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
-    } on DioException catch (e) {
-      throw AuthFailure(_message(e, 'Error al registrarse'));
-    }
-  }
+  }) => apiCall(() async {
+    final dto = RegisterRequestDto(
+      name: name,
+      secondName: secondName,
+      lastName: lastName,
+      secondLastName: secondLastName,
+      email: email,
+      password: password,
+    );
+    final response = await _dio.post<dynamic>('/auth/register', data: dto.toJson());
+    return UserResponseDto.fromJson(response.data as Map<String, dynamic>);
+  });
 
   @override
   Future<UserResponseDto?> getCurrentUser() async {

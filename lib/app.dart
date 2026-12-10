@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'core/di/injection_container.dart';
 import 'core/router/app_router.dart';
 import 'core/router/navigation_service.dart';
+import 'core/shared/widgets/app_spotlight.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/viewmodels/auth_view_model.dart';
 
@@ -18,9 +19,9 @@ class App extends StatelessWidget {
       child: MaterialApp(
         title: 'Panel de la máquina',
         navigatorKey: NavigationService.navigatorKey,
-        theme: AppTheme.light,
+        theme: AppTheme.dark,
         locale: DevicePreview.locale(context),
-        builder: DevicePreview.appBuilder,
+        builder: (context, child) => AppSpotlight(child: DevicePreview.appBuilder(context, child)),
         onGenerateRoute: AppRouter.onGenerateRoute,
         initialRoute: AppRouter.gate,
       ),

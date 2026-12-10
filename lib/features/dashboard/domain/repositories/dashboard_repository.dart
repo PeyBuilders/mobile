@@ -1,5 +1,5 @@
-import '../entities/dashboard_summary_entity.dart';
+import '../entities/daily_sales_entity.dart';
 
 abstract class DashboardRepository {
-  Future<DashboardSummaryEntity> getTodaySummary();
+  Future<DailySalesEntity> getDailySales(int machineId, String date);
 }

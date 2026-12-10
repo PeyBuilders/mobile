@@ -1,90 +1,85 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/shared/viewmodels/load_status.dart';
+import '../../../../core/utils/validators.dart';
+import '../../../../core/shared/widgets/app_async_body.dart';
 import '../../../../core/shared/widgets/app_empty_view.dart';
-import '../../../../core/shared/widgets/app_error_view.dart';
-import '../../../../core/shared/widgets/app_loading_view.dart';
-import '../../../../core/shared/widgets/app_stale_banner.dart';
-import '../../domain/entities/lane_entity.dart';
-import '../components/edit_lane_dialog.dart';
+import '../../../../core/shared/widgets/app_form_dialog.dart';
+import '../../../../core/shared/widgets/app_form_field.dart';
+import '../../domain/entities/lane_stock_entity.dart';
 import '../components/lane_card.dart';
-import '../components/restock_dialog.dart';
+import '../components/lane_menu.dart';
 import '../viewmodels/inventory_view_model.dart';
 
-/// Pestaña Inventario: existencias por carril, recargar y editar.
+/// Pestaña Inventario: existencias por carril. Solo el dueño puede editar.
 class InventoryPage extends StatelessWidget {
-  const InventoryPage({super.key});
+  const InventoryPage({super.key, required this.canEdit, required this.onOpenHistory});
 
-  Future<void> _restock(BuildContext context, LaneEntity lane) async {
-    final vm = context.read<InventoryViewModel>();
-    final stock = await showDialog<int>(
-      context: context,
-      builder: (_) => RestockDialog(lane: lane),
-    );
-    if (stock == null) return;
-    final ok = await vm.restock(lane.id, stock);
-    if (context.mounted) {
-      _notify(context, ok ? 'Carril ${lane.number} recargado' : vm.actionError);
-    }
-  }
+  final bool canEdit;
+  final void Function(LaneStockEntity lane) onOpenHistory;
 
-  Future<void> _edit(BuildContext context, LaneEntity lane) async {
-    final vm = context.read<InventoryViewModel>();
-    final result = await showDialog<(String, double)>(
-      context: context,
-      builder: (_) => EditLaneDialog(lane: lane),
-    );
-    if (result == null) return;
-    final ok = await vm.updateLane(lane.id, productName: result.$1, price: result.$2);
-    if (context.mounted) {
-      _notify(context, ok ? 'Carril ${lane.number} actualizado' : vm.actionError);
-    }
-  }
-
-  void _notify(BuildContext context, String? message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message ?? 'No se pudo guardar')));
-  }
+  Future<void> _addLane(BuildContext context, InventoryViewModel vm) => AppFormDialog.show(
+    context,
+    title: 'Nuevo carril',
+    viewModel: vm,
+    fields: [
+      AppFormField(
+        name: 'laneNumber',
+        label: 'Número de carril',
+        keyboardType: TextInputType.number,
+        validator: (value, _) => Validators.laneNumber(value),
+      ),
+      AppFormField(
+        name: 'capacity',
+        label: 'Capacidad',
+        initial: '10',
+        keyboardType: TextInputType.number,
+        validator: (value, _) => Validators.capacity(value),
+      ),
+      AppFormField(
+        name: 'lowStockThreshold',
+        label: 'Avisar cuando queden',
+        initial: '2',
+        keyboardType: TextInputType.number,
+        validator: (value, _) => Validators.threshold(value),
+      ),
+    ],
+    onSubmit: (values) => vm.createLane(
+      int.parse(values['laneNumber']!),
+      int.parse(values['capacity']!),
+      int.parse(values['lowStockThreshold']!),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<InventoryViewModel>();
-
-    if (vm.data == null) {
-      return vm.status == LoadStatus.error
-          ? AppErrorView(message: vm.errorMessage ?? 'Sin conexión', onRetry: vm.retry)
-          : const AppLoadingView(label: 'Cargando inventario');
-    }
-
-    final lanes = vm.lanes;
-    return RefreshIndicator(
-      onRefresh: vm.refresh,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        children: [
-          if (vm.isStale) ...[
-            AppStaleBanner(lastUpdated: vm.lastUpdated),
-            const SizedBox(height: 12),
-          ],
-          if (lanes.isEmpty)
-            const AppEmptyView(
-              icon: Icons.inventory_2_outlined,
-              message: 'La máquina no tiene carriles registrados',
-            ),
-          for (final lane in lanes) ...[
-            LaneCard(
-              key: ValueKey(lane.id),
-              lane: lane,
-              onRestock: () => _restock(context, lane),
-              onEdit: () => _edit(context, lane),
-              busy: vm.busyLaneId == lane.id,
-            ),
-            const SizedBox(height: 12),
-          ],
+    return AppAsyncBody<List<LaneStockEntity>>(
+      viewModel: vm,
+      loadingLabel: 'Cargando inventario',
+      builder: (lanes) => [
+        if (lanes.isEmpty)
+          const AppEmptyView(
+            icon: Icons.inventory_2_outlined,
+            message: 'La máquina no tiene carriles registrados',
+          ),
+        for (final lane in lanes) ...[
+          LaneCard(
+            key: ValueKey(lane.laneId),
+            lane: lane,
+            actions: canEdit
+                ? LaneMenu(viewModel: vm, lane: lane, onOpenHistory: () => onOpenHistory(lane))
+                : null,
+          ),
         ],
-      ),
+        if (canEdit) const SizedBox(height: 16),
+        if (canEdit)
+          OutlinedButton.icon(
+            onPressed: vm.canSubmit ? () => _addLane(context, vm) : null,
+            icon: const Icon(Icons.add),
+            label: const Text('Agregar carril'),
+          ),
+      ],
     );
   }
 }

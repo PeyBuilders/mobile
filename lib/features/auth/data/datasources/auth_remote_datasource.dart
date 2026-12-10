@@ -4,6 +4,9 @@ abstract class AuthRemoteDatasource {
   Future<UserResponseDto> login({required String email, required String password});
   Future<UserResponseDto> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   });

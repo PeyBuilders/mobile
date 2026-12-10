@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/shared/widgets/app_divided.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/sale_entity.dart';
-import '../../domain/entities/sale_status.dart';
 import 'sale_status_chip.dart';
 
-/// Renglón de una venta: producto, carril, hora, monto y estado.
+/// Una venta en una lista.
 class SaleCard extends StatelessWidget {
   const SaleCard({super.key, required this.sale, required this.onTap});
 
@@ -16,48 +16,45 @@ class SaleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
+    final (status, color, _) = SaleStatusChip.styleOf(sale.status);
     return InkWell(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: AppDivided(
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Text(sale.productName, style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text(
-                    sale.productName,
-                    style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Carril ${sale.laneId} · ${Formatters.time(sale.createdAt)}',
-                    style: text.bodySmall?.copyWith(color: AppColors.inkMuted),
+                    'Carril ${sale.laneNumber} · ${Formatters.dateTime(sale.createdAt)}',
+                    style: const TextStyle(color: AppColors.inkMuted, fontSize: 12),
                   ),
                 ],
               ),
             ),
             const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  Formatters.money(sale.amount),
-                  // Lo no cobrado se atenúa: no es dinero recibido.
-                  style: text.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: AppTheme.tabularFigures,
-                    color: sale.isCollected ? null : AppColors.inkMuted,
-                    decoration: sale.status == SaleStatus.expired
-                        ? TextDecoration.lineThrough
-                        : null,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 160),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    Formatters.money(sale.amount),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontFeatures: AppTheme.tabularFigures,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                SaleStatusChip(sale: sale),
-              ],
+                  Text(
+                    status,
+                    textAlign: TextAlign.end,
+                    style: TextStyle(color: color, fontSize: 12),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

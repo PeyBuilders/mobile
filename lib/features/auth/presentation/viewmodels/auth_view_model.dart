@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../../core/errors/api_failure.dart';
 import '../../../../core/errors/failures.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/usecases/get_current_user_usecase.dart';
@@ -28,6 +29,9 @@ class AuthViewModel extends ChangeNotifier {
   UserEntity? _user;
   String? _errorMessage;
 
+  Map<String, String> _fieldErrors = const {};
+
+  Map<String, String> get fieldErrors => _fieldErrors;
   AuthStatus get status => _status;
   UserEntity? get user => _user;
   String? get errorMessage => _errorMessage;
@@ -50,22 +54,32 @@ class AuthViewModel extends ChangeNotifier {
       _user = await _loginUseCase(email: email, password: password);
       _status = AuthStatus.authenticated;
     } catch (e) {
-      _setError(_messageOf(e, 'No se pudo iniciar sesión'));
+      _setError(e, 'No se pudo iniciar sesión');
     }
     notifyListeners();
   }
 
   Future<void> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   }) async {
     _setLoading();
     try {
-      _user = await _registerUseCase(name: name, email: email, password: password);
+      _user = await _registerUseCase(
+        name: name,
+        secondName: secondName,
+        lastName: lastName,
+        secondLastName: secondLastName,
+        email: email,
+        password: password,
+      );
       _status = AuthStatus.authenticated;
     } catch (e) {
-      _setError(_messageOf(e, 'No se pudo crear la cuenta'));
+      _setError(e, 'No se pudo crear la cuenta');
     }
     notifyListeners();
   }
@@ -87,11 +101,13 @@ class AuthViewModel extends ChangeNotifier {
   void _setLoading() {
     _status = AuthStatus.loading;
     _errorMessage = null;
+    _fieldErrors = const {};
     notifyListeners();
   }
 
-  void _setError(String message) {
-    _errorMessage = message;
+  void _setError(Object e, String fallback) {
+    _errorMessage = _messageOf(e, fallback);
+    _fieldErrors = e is ApiFailure ? e.fieldErrors : const {};
     _status = AuthStatus.error;
   }
 }

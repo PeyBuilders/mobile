@@ -5,8 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pey_app/core/errors/failures.dart';
 import 'package:pey_app/core/network/auth_refresh_interceptor.dart';
+import 'package:pey_app/core/network/api_call.dart';
+import 'package:pey_app/core/errors/api_failure.dart';
 import 'package:pey_app/core/router/app_router.dart';
-import 'package:pey_app/core/shared/viewmodels/load_status.dart';
 import 'package:pey_app/features/auth/data/datasources/auth_remote_datasource_impl.dart';
 import 'package:pey_app/features/auth/domain/entities/user_entity.dart';
 import 'package:pey_app/features/auth/domain/repositories/auth_repository.dart';
@@ -15,10 +16,6 @@ import 'package:pey_app/features/auth/domain/usecases/login_usecase.dart';
 import 'package:pey_app/features/auth/domain/usecases/logout_usecase.dart';
 import 'package:pey_app/features/auth/domain/usecases/register_usecase.dart';
 import 'package:pey_app/features/auth/presentation/viewmodels/auth_view_model.dart';
-import 'package:pey_app/features/dashboard/domain/entities/dashboard_summary_entity.dart';
-import 'package:pey_app/features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'package:pey_app/features/dashboard/domain/usecases/get_today_summary_usecase.dart';
-import 'package:pey_app/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
 
 /// Responde según la ruta; `null` en la cola simula un error de red.
 class _Adapter implements HttpClientAdapter {
@@ -62,6 +59,9 @@ class _FailingLoginRepo implements AuthRepository {
   @override
   Future<UserEntity> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   }) async => throw const AuthFailure('x');
@@ -69,12 +69,6 @@ class _FailingLoginRepo implements AuthRepository {
   Future<UserEntity?> getCurrentUser() async => null;
   @override
   Future<void> logout() async {}
-}
-
-class _AlwaysFailingDashboard implements DashboardRepository {
-  @override
-  Future<DashboardSummaryEntity> getTodaySummary() async =>
-      throw const ServerFailure('Sin conexión');
 }
 
 void main() {
@@ -163,17 +157,24 @@ void main() {
     );
   });
 
-  test('sin datos, la consulta periódica no cambia el error por "cargando"', () async {
-    final vm = DashboardViewModel(
-      getTodaySummary: GetTodaySummaryUseCase(_AlwaysFailingDashboard()),
+  test('los errores del API conservan mensaje, estado y campos', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'http://test/api'))
+      ..httpClientAdapter = _Adapter({
+        '/refunds': [409],
+        '/sin-red': [null],
+      });
+
+    await expectLater(
+      apiCall(() => dio.get<dynamic>('/refunds')),
+      throwsA(
+        isA<ApiFailure>()
+            .having((f) => f.status, 'status', 409)
+            .having((f) => f.message, 'message', 'Credenciales inválidas'),
+      ),
     );
-    await vm.refresh();
-    final seen = <LoadStatus>[];
-    vm.addListener(() => seen.add(vm.status));
-
-    await vm.refresh();
-
-    expect(seen, isNot(contains(LoadStatus.loading)));
-    expect(vm.status, LoadStatus.error);
+    await expectLater(
+      apiCall(() => dio.get<dynamic>('/sin-red')),
+      throwsA(isA<ApiFailure>().having((f) => f.message, 'message', 'Sin conexión')),
+    );
   });
 }

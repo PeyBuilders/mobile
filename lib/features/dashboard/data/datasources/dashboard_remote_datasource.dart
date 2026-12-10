@@ -1,5 +1,5 @@
-import '../dtos/dashboard_summary_response_dto.dart';
+import '../dtos/daily_sales_response_dto.dart';
 
 abstract class DashboardRemoteDatasource {
-  Future<DashboardSummaryResponseDto> getTodaySummary();
+  Future<DailySalesResponseDto> getDailySales(int machineId, String date);
 }

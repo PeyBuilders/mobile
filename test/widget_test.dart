@@ -20,6 +20,9 @@ class _FakeAuthRepository implements AuthRepository {
   @override
   Future<UserEntity> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   }) async {
@@ -54,16 +57,16 @@ void main() {
   testWidgets('LoginPage renders email and password fields', (tester) async {
     await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
 
-    expect(find.text('Iniciar sesión'), findsOneWidget);
-    expect(find.text('Correo'), findsOneWidget);
+    expect(find.text('Bienvenido'), findsOneWidget);
+    expect(find.text('Correo electrónico'), findsOneWidget);
     expect(find.text('Contraseña'), findsOneWidget);
-    expect(find.text('Entrar'), findsOneWidget);
+    expect(find.text('Iniciar sesión'), findsOneWidget);
   });
 
   testWidgets('LoginPage shows error when fields are empty', (tester) async {
     await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
 
-    await tester.tap(find.text('Entrar'));
+    await tester.tap(find.text('Iniciar sesión'));
     await tester.pump();
 
     expect(find.text('Ingresa tu correo'), findsOneWidget);
@@ -73,6 +76,6 @@ void main() {
   testWidgets('LoginPage shows register link', (tester) async {
     await tester.pumpWidget(_buildTestApp(const LoginPage(), _buildViewModel()));
 
-    expect(find.text('¿No tienes cuenta? Regístrate'), findsOneWidget);
+    expect(find.text('Regístrate'), findsOneWidget);
   });
 }
