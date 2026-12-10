@@ -29,6 +29,9 @@ class _FakeAuthRepository implements AuthRepository {
   @override
   Future<UserEntity> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   }) async => _user;

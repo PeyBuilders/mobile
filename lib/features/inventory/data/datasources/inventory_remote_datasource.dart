@@ -1,9 +1,15 @@
-import '../dtos/lane_response_dto.dart';
-import '../dtos/restock_request_dto.dart';
-import '../dtos/update_lane_request_dto.dart';
+import '../../domain/entities/movement_type.dart';
+import '../dtos/lane_stock_response_dto.dart';
+import '../dtos/stock_movement_response_dto.dart';
 
 abstract class InventoryRemoteDatasource {
-  Future<List<LaneResponseDto>> getLanes();
-  Future<LaneResponseDto> restock(int laneId, RestockRequestDto request);
-  Future<LaneResponseDto> updateLane(int laneId, UpdateLaneRequestDto request);
+  Future<List<LaneStockResponseDto>> getStock(int machineId);
+  Future<void> recordMovement(
+    int machineId,
+    int laneId,
+    MovementType type,
+    int quantity,
+    String reason,
+  );
+  Future<List<StockMovementResponseDto>> getMovements(int machineId, int laneId);
 }

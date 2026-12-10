@@ -1,10 +1,10 @@
-import '../entities/lane_entity.dart';
-import '../repositories/inventory_repository.dart';
+import '../repositories/lane_repository.dart';
 
 class UpdateLaneUseCase {
-  final InventoryRepository _repository;
   UpdateLaneUseCase(this._repository);
 
-  Future<LaneEntity> call(int laneId, {required String productName, required double price}) =>
-      _repository.updateLane(laneId, productName: productName, price: price);
+  final LaneRepository _repository;
+
+  Future<void> call(int machineId, int laneId, int capacity, int lowStockThreshold) =>
+      _repository.updateLane(machineId, laneId, capacity, lowStockThreshold);
 }

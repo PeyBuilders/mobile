@@ -14,7 +14,7 @@ class AppEmptyView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
       child: Column(
         children: [
-          Icon(icon, size: 40, color: AppColors.inkMuted),
+          Icon(icon, size: 36, color: AppColors.inkMuted),
           const SizedBox(height: 12),
           Text(
             message,

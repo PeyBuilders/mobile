@@ -15,10 +15,20 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<UserEntity> register({
     required String name,
+    String? secondName,
+    required String lastName,
+    String? secondLastName,
     required String email,
     required String password,
   }) async {
-    final dto = await _datasource.register(name: name, email: email, password: password);
+    final dto = await _datasource.register(
+      name: name,
+      secondName: secondName,
+      lastName: lastName,
+      secondLastName: secondLastName,
+      email: email,
+      password: password,
+    );
     return dto.toEntity();
   }
 

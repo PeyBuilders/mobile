@@ -1,7 +1,15 @@
-import '../entities/lane_entity.dart';
+import '../entities/lane_stock_entity.dart';
+import '../entities/movement_type.dart';
+import '../entities/stock_movement_entity.dart';
 
 abstract class InventoryRepository {
-  Future<List<LaneEntity>> getLanes();
-  Future<LaneEntity> restock(int laneId, int stock);
-  Future<LaneEntity> updateLane(int laneId, {required String productName, required double price});
+  Future<List<LaneStockEntity>> getStock(int machineId);
+  Future<void> recordMovement(
+    int machineId,
+    int laneId,
+    MovementType type,
+    int quantity,
+    String reason,
+  );
+  Future<List<StockMovementEntity>> getMovements(int machineId, int laneId);
 }

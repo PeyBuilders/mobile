@@ -1,1 +1,10 @@
-enum SaleStatus { created, qrShown, paid, delivered, expired, failed, unknown }
+enum SaleStatus {
+  created,
+  qrShown,
+  paid,
+  delivered,
+  deliveryFailed,
+  expired,
+  paidAfterExpiry,
+  unknown,
+}

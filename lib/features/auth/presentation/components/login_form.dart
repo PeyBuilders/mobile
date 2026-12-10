@@ -2,11 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'package:pey_app/core/router/app_router.dart';
-import 'package:pey_app/core/shared/widgets/app_button.dart';
+import 'package:pey_app/core/theme/app_colors.dart';
 import 'package:pey_app/core/shared/widgets/app_text_field.dart';
 import 'package:pey_app/core/utils/validators.dart';
 
 import '../viewmodels/auth_status.dart';
+import 'auth_error.dart';
+import 'auth_fields_theme.dart';
+import 'auth_submit_button.dart';
 import '../viewmodels/auth_view_model.dart';
 
 class LoginForm extends StatefulWidget {
@@ -29,6 +32,8 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   Future<void> _submit() async {
+    // El teclado también envía: sin doble petición.
+    if (context.read<AuthViewModel>().status == AuthStatus.loading) return;
     if (!_formKey.currentState!.validate()) return;
     await context.read<AuthViewModel>().login(
       email: _emailController.text.trim(),
@@ -44,41 +49,71 @@ class _LoginFormState extends State<LoginForm> {
   Widget build(BuildContext context) {
     final vm = context.watch<AuthViewModel>();
 
-    return Form(
-      key: _formKey,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppTextField(
-            controller: _emailController,
-            label: 'Correo',
-            keyboardType: TextInputType.emailAddress,
-            validator: Validators.email,
+    return AuthFieldsTheme(
+      child: Form(
+        key: _formKey,
+        child: AutofillGroup(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AppTextField(
+                controller: _emailController,
+                label: 'Correo electrónico',
+                keyboardType: TextInputType.emailAddress,
+                autofillHints: const [AutofillHints.email],
+                validator: Validators.email,
+              ),
+              const SizedBox(height: 16),
+              AppTextField(
+                controller: _passwordController,
+                label: 'Contraseña',
+                obscureText: true,
+                autofillHints: const [AutofillHints.password],
+                textInputAction: TextInputAction.done,
+                onSubmitted: _submit,
+                validator: Validators.password,
+              ),
+              const SizedBox(height: 24),
+              if (vm.status == AuthStatus.error) ...[
+                AuthError(message: vm.errorMessage ?? ''),
+                const SizedBox(height: 16),
+              ],
+              AuthSubmitButton(
+                label: 'Iniciar sesión',
+                onPressed: _submit,
+                isLoading: vm.status == AuthStatus.loading,
+              ),
+              const SizedBox(height: 28),
+              const Row(
+                children: [
+                  Expanded(child: Divider(color: AppColors.authEdge)),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Text('o', style: TextStyle(color: AppColors.authMuted)),
+                  ),
+                  Expanded(child: Divider(color: AppColors.authEdge)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  const Text(
+                    '¿No tienes una cuenta?',
+                    style: TextStyle(color: AppColors.authMuted),
+                  ),
+                  TextButton(
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    onPressed: () => Navigator.pushNamed(context, AppRouter.register),
+                    child: const Text('Regístrate'),
+                  ),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(height: 16),
-          AppTextField(
-            controller: _passwordController,
-            label: 'Contraseña',
-            obscureText: true,
-            validator: Validators.password,
-          ),
-          const SizedBox(height: 24),
-          if (vm.status == AuthStatus.error)
-            Text(
-              vm.errorMessage ?? '',
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          const SizedBox(height: 8),
-          AppButton(
-            label: 'Entrar',
-            onPressed: _submit,
-            isLoading: vm.status == AuthStatus.loading,
-          ),
-          TextButton(
-            onPressed: () => Navigator.pushNamed(context, AppRouter.register),
-            child: const Text('¿No tienes cuenta? Regístrate'),
-          ),
-        ],
+        ),
       ),
     );
   }

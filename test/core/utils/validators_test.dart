@@ -2,14 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pey_app/core/utils/validators.dart';
 
 void main() {
-  test('stock valida vacío, texto, rango y acepta valores dentro de la capacidad', () {
-    expect(Validators.stock('', 10), 'Ingresa la cantidad');
-    expect(Validators.stock('abc', 10), 'Solo números enteros');
-    expect(Validators.stock('2.5', 10), 'Solo números enteros');
-    expect(Validators.stock('-1', 10), 'Entre 0 y 10');
-    expect(Validators.stock('11', 10), 'Entre 0 y 10');
-    expect(Validators.stock('10', 10), isNull);
-    expect(Validators.stock(' 0 ', 10), isNull);
+  test('la contraseña nueva pide 8 caracteres; la de acceso solo que exista', () {
+    expect(Validators.newPassword('1234567'), 'Mínimo 8 caracteres');
+    expect(Validators.newPassword('12345678'), isNull);
+    expect(Validators.password('123'), isNull);
+  });
+
+  test('la cantidad de un movimiento admite signo solo en ajustes', () {
+    expect(Validators.quantity('-2', signed: true), isNull);
+    expect(Validators.quantity('0', signed: true), isNotNull);
+    expect(Validators.quantity('-2', signed: false), isNotNull);
+    expect(Validators.quantity('8', signed: false), isNull);
   });
 
   test('price rechaza cero y tres decimales; acepta coma decimal', () {
@@ -18,8 +21,6 @@ void main() {
     expect(Validators.price('abc'), 'Precio inválido');
     expect(Validators.price('12.555'), 'Máximo dos decimales');
     expect(Validators.price('12,50'), isNull);
-    expect(Validators.parsePrice('12,50'), 12.5);
-    expect(Validators.parsePrice(' 15 '), 15.0);
   });
 
   test('productName rechaza solo espacios', () {

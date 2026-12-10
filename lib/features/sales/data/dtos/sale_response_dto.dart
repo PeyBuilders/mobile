@@ -1,64 +1,39 @@
 import '../../../../core/utils/json_reader.dart';
+import '../../../../core/utils/money.dart';
 import '../../domain/entities/sale_entity.dart';
 import '../../domain/entities/sale_status.dart';
 
 class SaleResponseDto {
-  final int id;
-  final int laneId;
-  final String productName;
-  final double amount;
-  final String status;
-  final DateTime createdAt;
-  final DateTime? paidAt;
-  final DateTime? deliveredAt;
-  final DateTime? resolvedAt;
-  final String? codiReference;
-
-  const SaleResponseDto({
-    required this.id,
-    required this.laneId,
-    required this.productName,
-    required this.amount,
-    required this.status,
-    required this.createdAt,
-    this.paidAt,
-    this.deliveredAt,
-    this.resolvedAt,
-    this.codiReference,
-  });
+  const SaleResponseDto(this._entity);
 
   factory SaleResponseDto.fromJson(Map<String, dynamic> json) => SaleResponseDto(
-    id: json['id'] as int,
-    laneId: json['laneId'] as int,
-    productName: json['productName'] as String,
-    amount: JsonReader.toDouble(json['amount']),
-    status: json['status'] as String,
-    createdAt: JsonReader.toLocalDate(json['createdAt']),
-    paidAt: JsonReader.toLocalDateOrNull(json['paidAt']),
-    deliveredAt: JsonReader.toLocalDateOrNull(json['deliveredAt']),
-    resolvedAt: JsonReader.toLocalDateOrNull(json['resolvedAt']),
-    codiReference: json['codiReference'] as String?,
+    SaleEntity(
+      id: json['saleId'] as int,
+      laneNumber: json['laneNumber'] as int,
+      productName: json['productName'] as String,
+      amount: Money.fromJson(json['amount']),
+      status: _status(json['status'] as String),
+      createdAt: JsonReader.toDate(json['createdAt']),
+      paidAt: JsonReader.toDateOrNull(json['paidAt']),
+      closedAt: JsonReader.toDateOrNull(json['closedAt']),
+      transactionId: json['transactionId'] as String?,
+      refundedAt: JsonReader.toDateOrNull(json['refundedAt']),
+      pendingRefundCount: json['pendingRefundCount'] as int? ?? 0,
+    ),
   );
 
-  static const Map<String, SaleStatus> _statuses = {
-    'CREATED': SaleStatus.created,
-    'QR_SHOWN': SaleStatus.qrShown,
-    'PAID': SaleStatus.paid,
-    'DELIVERED': SaleStatus.delivered,
-    'EXPIRED': SaleStatus.expired,
-    'FAILED': SaleStatus.failed,
+  static SaleStatus _status(String value) => switch (value) {
+    'CREATED' => SaleStatus.created,
+    'QR_SHOWN' => SaleStatus.qrShown,
+    'PAID' => SaleStatus.paid,
+    'DELIVERED' => SaleStatus.delivered,
+    'DELIVERY_FAILED' => SaleStatus.deliveryFailed,
+    'EXPIRED' => SaleStatus.expired,
+    'PAID_AFTER_EXPIRY' => SaleStatus.paidAfterExpiry,
+    _ => SaleStatus.unknown,
   };
 
-  SaleEntity toEntity() => SaleEntity(
-    id: id,
-    laneId: laneId,
-    productName: productName,
-    amount: amount,
-    status: _statuses[status] ?? SaleStatus.unknown,
-    createdAt: createdAt,
-    paidAt: paidAt,
-    deliveredAt: deliveredAt,
-    resolvedAt: resolvedAt,
-    codiReference: codiReference,
-  );
+  final SaleEntity _entity;
+
+  SaleEntity toEntity() => _entity;
 }

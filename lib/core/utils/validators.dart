@@ -6,24 +6,39 @@ class Validators {
     return null;
   }
 
+  /// Inicio de sesión: la longitud la valida el servidor.
   static String? password(String? value) {
     if (value == null || value.isEmpty) return 'Ingresa tu contraseña';
-    if (value.length < 6) return 'Mínimo 6 caracteres';
     return null;
   }
 
-  static String? name(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Ingresa tu nombre';
+  static String? newPassword(String? value) {
+    if (value == null || value.isEmpty) return 'Ingresa tu contraseña';
+    if (value.length < 8) return 'Mínimo 8 caracteres';
+    if (value.length > 128) return 'Máximo 128 caracteres';
     return null;
   }
 
-  static String? stock(String? value, int capacity) {
+  static String? name(String? value) => _required(value, 'Ingresa tu nombre');
+
+  static String? lastName(String? value) => _required(value, 'Ingresa tu apellido');
+
+  static String? machineName(String? value) => _required(value, 'Ingresa el nombre');
+
+  static String? productName(String? value) => _required(value, 'Ingresa el nombre');
+
+  static String? trackingKey(String? value) => _required(value, 'Ingresa la clave de rastreo SPEI');
+
+  static String? imageUrl(String? value) {
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return 'Ingresa la cantidad';
-    final number = int.tryParse(text);
-    if (number == null) return 'Solo números enteros';
-    if (number < 0 || number > capacity) return 'Entre 0 y $capacity';
-    return null;
+    if (text.isEmpty || RegExp(r'^https?://\S+$').hasMatch(text)) return null;
+    return 'Debe ser una URL http o https';
+  }
+
+  static String? telegramChatId(String? value) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty || RegExp(r'^-?\d+$').hasMatch(text)) return null;
+    return 'Solo números (los grupos empiezan con -)';
   }
 
   static String? price(String? value) {
@@ -35,11 +50,29 @@ class Validators {
     return null;
   }
 
-  static String? productName(String? value) {
-    if (value == null || value.trim().isEmpty) return 'Ingresa el nombre';
-    return null;
+  static String? laneNumber(String? value) => _integer(value, 1, 12);
+
+  static String? capacity(String? value) => _integer(value, 1, 100);
+
+  static String? threshold(String? value) => _integer(value, 0, 99);
+
+  /// Cantidad de un movimiento. Solo el ajuste admite signo negativo.
+  static String? quantity(String? value, {required bool signed}) {
+    final number = int.tryParse(value?.trim() ?? '');
+    if (signed) {
+      if (number == null || number == 0 || number.abs() > 100) {
+        return 'Entre -100 y 100, distinto de 0';
+      }
+      return null;
+    }
+    return _integer(value, 1, 100);
   }
 
-  /// Convierte un precio ya validado con [price]; acepta coma o punto decimal.
-  static double parsePrice(String value) => double.parse(value.trim().replaceAll(',', '.'));
+  static String? _required(String? value, String message) =>
+      value == null || value.trim().isEmpty ? message : null;
+
+  static String? _integer(String? value, int min, int max) {
+    final number = int.tryParse(value?.trim() ?? '');
+    return number == null || number < min || number > max ? 'Entre $min y $max' : null;
+  }
 }

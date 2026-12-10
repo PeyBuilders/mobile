@@ -1,11 +1,9 @@
-/// Lectura tolerante de JSON del API: números enteros o decimales y fechas
-/// ISO-8601 con zona convertidas a hora local.
+/// Lectura de fechas del API. Llegan sin zona, en hora de Ciudad de México,
+/// y se muestran tal cual.
 class JsonReader {
   JsonReader._();
 
-  static double toDouble(Object? value) => (value as num).toDouble();
+  static DateTime toDate(Object? value) => DateTime.parse(value as String);
 
-  static DateTime toLocalDate(Object? value) => DateTime.parse(value as String).toLocal();
-
-  static DateTime? toLocalDateOrNull(Object? value) => value == null ? null : toLocalDate(value);
+  static DateTime? toDateOrNull(Object? value) => value == null ? null : toDate(value);
 }
