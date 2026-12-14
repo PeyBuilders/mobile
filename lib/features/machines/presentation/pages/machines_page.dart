@@ -17,9 +17,15 @@ import '../components/machine_key_dialog.dart';
 import '../viewmodels/machines_view_model.dart';
 
 class MachinesPage extends StatelessWidget {
-  const MachinesPage({super.key, required this.onOpenEvents, required this.onPickLocation});
+  const MachinesPage({
+    super.key,
+    required this.onOpenEvents,
+    required this.onOpenViewers,
+    required this.onPickLocation,
+  });
 
   final void Function(int machineId) onOpenEvents;
+  final void Function(int machineId) onOpenViewers;
   final Future<GeoPoint?> Function(GeoPoint? current) onPickLocation;
 
   Future<void> _locate(BuildContext context, MachinesViewModel vm, MachineEntity machine) async {
@@ -155,6 +161,10 @@ class MachinesPage extends StatelessWidget {
                     enabled: vm.canSubmit,
                     value: () => _rotate(context, vm, machine),
                     child: const Text('Rotar clave'),
+                  ),
+                  PopupMenuItem(
+                    value: () => onOpenViewers(machine.id),
+                    child: const Text('Acceso de jurado'),
                   ),
                   PopupMenuItem(
                     value: () => onOpenEvents(machine.id),

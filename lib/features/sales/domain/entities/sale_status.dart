@@ -6,5 +6,6 @@ enum SaleStatus {
   deliveryFailed,
   expired,
   paidAfterExpiry,
+  cancelled,
   unknown,
 }

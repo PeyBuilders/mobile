@@ -89,6 +89,8 @@ class FakeApiAdapter implements HttpClientAdapter {
     },
   ];
 
+  final List<Map<String, dynamic>> _viewers = [];
+
   Map<String, dynamic> _settings = {'notifyEmail': false, 'telegramChatId': null};
 
   static Map<String, dynamic> _lane(int id, int number, String? name, double? price, int stock) => {
@@ -155,6 +157,21 @@ class FakeApiAdapter implements HttpClientAdapter {
     };
   }
 
+  List<Map<String, dynamic>> _productSales() => [
+    for (final product in _products)
+      if (_sales.any((s) => s['productName'] == product['name']))
+        {
+          'productId': product['id'],
+          'productName': product['name'],
+          'unitsSold': _sales.where((s) => s['productName'] == product['name']).length,
+          'revenue':
+              _sales
+                  .where((s) => s['productName'] == product['name'])
+                  .fold<int>(0, (sum, s) => sum + ((s['amount'] as num) * 100).round()) /
+              100,
+        },
+  ];
+
   /// Devuelve `(estado, cuerpo)`.
   (int, Object?) _handle(String method, String path, Map<String, dynamic> body, Uri uri) {
     final parts = path.split('/').where((p) => p.isNotEmpty).toList();
@@ -196,6 +213,24 @@ class FakeApiAdapter implements HttpClientAdapter {
         return (200, _sales.take(limit).toList());
       case 'GET /dashboard/machines/*/stock':
         return (200, _lanes.map(_withStatus).toList());
+      case 'GET /dashboard/machines/*/product-sales':
+        return (200, _productSales());
+      case 'GET /machines/*/viewers':
+        return (200, _viewers.where((v) => v['machineId'] == ids[0]).toList());
+      case 'POST /machines/*/viewers':
+        if (_viewers.any((v) => v['machineId'] == ids[0] && v['email'] == body['email'])) {
+          return (409, {'message': 'Esa persona ya tiene acceso'});
+        }
+        _viewers.add({
+          'machineId': ids[0],
+          'userId': _nextId++,
+          'email': body['email'],
+          'createdAt': _timestamp(),
+        });
+        return (201, _viewers.last);
+      case 'DELETE /machines/*/viewers/*':
+        _viewers.removeWhere((v) => v['machineId'] == ids[0] && v['userId'] == ids[1]);
+        return (204, null);
       case 'GET /machines':
         return (200, _machines);
       case 'GET /machines/*':

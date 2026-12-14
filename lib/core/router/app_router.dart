@@ -22,6 +22,10 @@ import 'package:pey_app/features/refunds/presentation/pages/refunds_page.dart';
 import 'package:pey_app/features/refunds/presentation/viewmodels/refunds_view_model.dart';
 import 'package:pey_app/features/sales/domain/entities/sale_entity.dart';
 import 'package:pey_app/features/sales/presentation/pages/sale_detail_page.dart';
+import 'package:pey_app/features/machines/presentation/pages/machine_viewers_page.dart';
+import 'package:pey_app/features/machines/presentation/viewmodels/machine_viewers_view_model.dart';
+import 'package:pey_app/features/sales/presentation/pages/product_sales_page.dart';
+import 'package:pey_app/features/sales/presentation/viewmodels/product_sales_view_model.dart';
 
 import 'package:pey_app/core/utils/geo_point.dart';
 import 'package:pey_app/features/machines/presentation/components/location_picker.dart';
@@ -46,6 +50,12 @@ class AppRouter {
 
   /// `arguments`: id de la máquina (`int`).
   static const String machineEvents = '/machine-events';
+
+  /// `arguments`: id de la máquina (`int`).
+  static const String machineViewers = '/machine-viewers';
+
+  /// `arguments`: id de la máquina (`int`).
+  static const String productSales = '/product-sales';
 
   /// `arguments`: si se puede editar (`bool`).
   static const String profile = '/profile';
@@ -81,6 +91,7 @@ class AppRouter {
                   await Navigator.of(context).pushNamed(locationPicker, arguments: current)
                       as GeoPoint?,
               onOpenEvents: (id) => Navigator.of(context).pushNamed(machineEvents, arguments: id),
+              onOpenViewers: (id) => Navigator.of(context).pushNamed(machineViewers, arguments: id),
             ),
           ),
         );
@@ -88,6 +99,16 @@ class AppRouter {
         page = _withViewModel(
           () => sl<MachineEventsViewModel>(param1: arguments),
           const MachineEventsPage(),
+        );
+      case machineViewers when arguments is int:
+        page = _withViewModel(
+          () => sl<MachineViewersViewModel>(param1: arguments),
+          const MachineViewersPage(),
+        );
+      case productSales when arguments is int:
+        page = _withViewModel(
+          () => sl<ProductSalesViewModel>(param1: arguments),
+          const ProductSalesPage(),
         );
       case locationPicker:
         page = LocationPicker(initial: arguments as GeoPoint?);
