@@ -30,6 +30,7 @@ class SaleResponseDto {
     'DELIVERY_FAILED' => SaleStatus.deliveryFailed,
     'EXPIRED' => SaleStatus.expired,
     'PAID_AFTER_EXPIRY' => SaleStatus.paidAfterExpiry,
+    'CANCELLED' => SaleStatus.cancelled,
     _ => SaleStatus.unknown,
   };
 

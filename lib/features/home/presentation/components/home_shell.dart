@@ -101,7 +101,12 @@ class _HomeShellState extends State<HomeShell> {
                 index: 1,
                 active: visible && _index == 1,
                 viewModel: context.read<SalesViewModel>(),
-                child: SalesPage(onOpenSale: _openSale),
+                child: SalesPage(
+                  onOpenSale: _openSale,
+                  onOpenProducts: () =>
+                      Navigator.of(context)
+                          .pushNamed(AppRouter.productSales, arguments: machine.id),
+                ),
               ),
               _tab(
                 index: 2,

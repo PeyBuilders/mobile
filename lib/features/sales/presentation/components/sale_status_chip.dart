@@ -15,6 +15,7 @@ class SaleStatusChip extends StatelessWidget {
     SaleStatus.created ||
     SaleStatus.qrShown => ('Esperando pago', AppColors.inkMuted, AppColors.neutralContainer),
     SaleStatus.expired => ('Vencida', AppColors.inkMuted, AppColors.neutralContainer),
+    SaleStatus.cancelled => ('Cancelada', AppColors.inkMuted, AppColors.neutralContainer),
     SaleStatus.deliveryFailed => (
       'Pagada sin entregar (revisar)',
       AppColors.danger,
