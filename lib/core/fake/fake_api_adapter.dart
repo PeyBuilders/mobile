@@ -213,6 +213,20 @@ class FakeApiAdapter implements HttpClientAdapter {
         return (200, _sales.take(limit).toList());
       case 'GET /dashboard/machines/*/stock':
         return (200, _lanes.map(_withStatus).toList());
+      case 'POST /machines/*/recommendations':
+        final available = _lanes.where((l) => l['productId'] != null && (l['stock'] as int) > 0);
+        if (available.isEmpty) return (409, {'message': 'No hay productos disponibles'});
+        final pick = available.first;
+        return (
+          200,
+          {
+            'laneNumber': pick['laneNumber'],
+            'productName': pick['productName'],
+            'price': pick['price'],
+            'message': 'Te recomendamos ${pick['productName']}: está disponible ahora.',
+            'source': 'SALES',
+          },
+        );
       case 'GET /dashboard/machines/*/product-sales':
         return (200, _productSales());
       case 'GET /machines/*/viewers':
