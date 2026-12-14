@@ -103,6 +103,11 @@ class _HomeShellState extends State<HomeShell> {
                 viewModel: context.read<SalesViewModel>(),
                 child: SalesPage(
                   onOpenSale: _openSale,
+                  onOpenRecommendation: machine.isOwner
+                      ? () =>
+                            Navigator.of(context)
+                                .pushNamed(AppRouter.recommendation, arguments: machine.id)
+                      : null,
                   onOpenProducts: () =>
                       Navigator.of(context)
                           .pushNamed(AppRouter.productSales, arguments: machine.id),

@@ -22,6 +22,8 @@ import 'package:pey_app/features/refunds/presentation/pages/refunds_page.dart';
 import 'package:pey_app/features/refunds/presentation/viewmodels/refunds_view_model.dart';
 import 'package:pey_app/features/sales/domain/entities/sale_entity.dart';
 import 'package:pey_app/features/sales/presentation/pages/sale_detail_page.dart';
+import 'package:pey_app/features/recommendations/presentation/pages/recommendation_page.dart';
+import 'package:pey_app/features/recommendations/presentation/viewmodels/recommendation_view_model.dart';
 import 'package:pey_app/features/machines/presentation/pages/machine_viewers_page.dart';
 import 'package:pey_app/features/machines/presentation/viewmodels/machine_viewers_view_model.dart';
 import 'package:pey_app/features/sales/presentation/pages/product_sales_page.dart';
@@ -56,6 +58,9 @@ class AppRouter {
 
   /// `arguments`: id de la máquina (`int`).
   static const String productSales = '/product-sales';
+
+  /// `arguments`: id de la máquina (`int`).
+  static const String recommendation = '/recommendation';
 
   /// `arguments`: si se puede editar (`bool`).
   static const String profile = '/profile';
@@ -109,6 +114,11 @@ class AppRouter {
         page = _withViewModel(
           () => sl<ProductSalesViewModel>(param1: arguments),
           const ProductSalesPage(),
+        );
+      case recommendation when arguments is int:
+        page = ChangeNotifierProvider(
+          create: (_) => sl<RecommendationViewModel>(param1: arguments),
+          child: const RecommendationPage(),
         );
       case locationPicker:
         page = LocationPicker(initial: arguments as GeoPoint?);

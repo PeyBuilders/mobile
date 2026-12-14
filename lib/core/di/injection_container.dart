@@ -16,6 +16,7 @@ import '../../features/refunds/di/refunds_injection.dart';
 import '../../features/notifications/di/notifications_injection.dart';
 import '../../features/inventory/di/inventory_injection.dart';
 import '../../features/sales/di/sales_injection.dart';
+import '../../features/recommendations/di/recommendations_injection.dart';
 
 final sl = GetIt.instance;
 
@@ -35,6 +36,7 @@ Future<void> setupDependencies() async {
   setupProfileDependencies(sl);
   setupMachinesDependencies(sl);
   setupSalesDependencies(sl);
+  setupRecommendationsDependencies(sl);
   setupInventoryDependencies(sl);
   setupDashboardDependencies(sl);
 }
